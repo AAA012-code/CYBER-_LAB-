@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d12">
+<title>TERMUX // Hidden Files Lab</title>
+<style>
+:root{--bg:#070b10;--panel:#0d151d;--panel2:#101d26;--line:#1d3942;--green:#62f5a5;--cyan:#57d9ed;--muted:#8ba2ad;--red:#ff6b76;--amber:#f2c879}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#10202a 0,#070b10 55%);color:#d8e6e9;font-family:Consolas,"Courier New",Tahoma,monospace;min-height:100vh;padding:18px}
+.wrap{max-width:1100px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 2px 18px}
+.brand{font-size:19px;color:var(--green);letter-spacing:1px;font-weight:bold}.sub{color:var(--muted);font-size:12px;margin-top:6px}
+.status{font-size:12px;color:var(--green);border:1px solid #24553f;padding:7px 10px;border-radius:5px}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:16px}.panel{background:linear-gradient(145deg,#0e1821,#0a1118);border:1px solid var(--line);border-radius:9px;overflow:hidden;box-shadow:0 12px 35px #0005}
+.ph{padding:11px 14px;background:#101d26;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--cyan);font-size:12px}
+.body{padding:15px}.label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}.mission{font-family:Tahoma,Arial,sans-serif;line-height:1.9;font-size:15px;margin:8px 0 13px}
+.tag{display:inline-block;color:var(--amber);border:1px solid #6c5731;border-radius:4px;padding:3px 7px;font-size:11px;margin-left:5px}
+.tree{background:#060b0f;border:1px solid #1c3038;border-radius:6px;padding:12px;direction:ltr;text-align:left;white-space:pre-wrap;color:#a9c5cb;line-height:1.8;font-size:13px;min-height:150px;overflow:auto}
+.tree .dim{color:#5f7b83}.tree .file{color:#d1e4e8}.tree .hidden{color:#62f5a5}.tree .folder{color:#57d9ed}
+.terminal{background:#030608;border:1px solid #23404a;border-radius:7px;overflow:hidden;margin-top:12px}
+.termhead{padding:8px 11px;color:var(--muted);font-size:11px;border-bottom:1px solid #172b32;direction:ltr}
+.output{height:175px;overflow:auto;padding:11px;direction:ltr;text-align:left;font-size:13px;line-height:1.7;color:#b7cbd0;white-space:pre-wrap}
+.prompt{display:flex;gap:8px;align-items:center;padding:9px 11px;border-top:1px solid #172b32;direction:ltr}
+.prompt span{color:var(--green)}input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:#e8f5f3;font:14px Consolas,monospace}
+button{background:#102b29;color:var(--green);border:1px solid #28634c;padding:9px 12px;border-radius:5px;font:12px Tahoma;cursor:pointer}
+button:hover{background:#174039}button.secondary{color:var(--cyan);border-color:#245360;background:#10212a}button.warn{color:var(--amber);border-color:#6b5730;background:#211b10}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.sidebox{background:#091118;border:1px solid #1b3039;border-radius:6px;padding:11px;margin-bottom:10px}
+.statrow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #172a31;font-size:12px}.statrow:last-child{border:0}.statrow b{color:var(--green);font-weight:normal}
+.hint{color:var(--muted);font:12px/1.8 Tahoma,Arial;margin-top:10px}
+.progress{height:5px;background:#17252c;border-radius:5px;margin-top:8px;overflow:hidden}.progress i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.log{max-height:190px;overflow:auto;font-size:12px;line-height:1.8;color:#9cb4ba;direction:ltr;text-align:left}
+footer{color:#607780;font:11px Tahoma;text-align:center;padding:18px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}body{padding:10px}.output{height:155px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div><div class="brand">▣ TERMUX // HIDDEN FILES LAB</div><div class="sub">LOCAL SIMULATION • FILESYSTEM INVESTIGATION • TRAINING MODE</div></div>
+ <div class="status">● SYSTEM ONLINE — SAFE SANDBOX</div>
+</header>
+<div class="grid">
+ <main class="panel">
+  <div class="ph"><span>01 / ACTIVE MISSION</span><span id="missionNo">CASE --</span></div>
+  <div class="body">
+   <div class="label">MISSION BRIEF</div>
+   <div class="mission" id="brief"></div>
+   <div><span class="tag" id="difficulty">LEVEL</span><span class="tag" id="category">CATEGORY</span></div>
+   <div class="label" style="margin:15px 0 7px">VIRTUAL FILESYSTEM</div>
+   <div class="tree" id="tree"></div>
+   <div class="terminal">
+    <div class="termhead">guest@termux:~/case_files $ &nbsp; SIMULATED SHELL</div>
+    <div class="output" id="output">Hidden Files Lab initialized.
+Type a command to inspect this virtual filesystem.
+Try: ls -a</div>
+    <div class="prompt"><span>guest@termux:~$</span><input id="cmd" autocomplete="off" spellcheck="false" placeholder="اكتب أمراً مثل: find . -name '*.txt'"><button id="run">EXEC</button></div>
+   </div>
+   <div class="actions">
+    <button class="secondary" id="hintBtn">طلب تلميح</button>
+    <button id="checkBtn">تحقق من الحل</button>
+    <button class="warn" id="nextBtn">لغز جديد ↻</button>
+   </div>
+   <div class="hint" id="feedback">ملاحظة: هذه طرفية تدريبية تحاكي أوامر الملفات محلياً داخل الصفحة؛ لا تنفذ أوامر على هاتفك.</div>
+  </div>
+ </main>
+ <aside>
+  <section class="panel">
+   <div class="ph"><span>02 / OPERATOR STATUS</span><span>LIVE</span></div>
+   <div class="body">
+    <div class="sidebox">
+     <div class="statrow"><span>النقاط</span><b id="score">0</b></div>
+     <div class="statrow"><span>الألغاز المحلولة</span><b id="solved">0</b></div>
+     <div class="statrow"><span>المستوى الحالي</span><b id="level">مبتدئ</b></div>
+     <div class="statrow"><span>التجديد التلقائي</span><b id="timer">05:00</b></div>
+     <div class="progress"><i id="bar"></i></div>
+    </div>
+    <div class="label">COMMANDS REFERENCE</div>
+    <div class="sidebox hint" style="direction:ltr;text-align:left">
+      ls -a &nbsp; show hidden entries<br>
+      pwd &nbsp; current directory<br>
+      cd NAME &nbsp; enter directory<br>
+      cd .. &nbsp; parent directory<br>
+      find . -name 'NAME' &nbsp; search<br>
+      cat FILE &nbsp; read file<br>
+      file FILE &nbsp; identify file type<br>
+      stat FILE &nbsp; file metadata<br>
+      grep WORD FILE &nbsp; search text
+    </div>
+    <div class="label">ACTIVITY LOG</div>
+    <div class="sidebox log" id="log">[BOOT] Virtual filesystem ready.<br>[SAFE] No real files or shell commands are accessed.</div>
+   </div>
+  </section>
+ </aside>
+</div>
+<footer>TERMUX HIDDEN FILES LAB // Educational simulation • New case every 5 minutes • Works offline</footer>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const cases=[
+{type:"العثور على ملف مخفي",diff:"سهل",brief:"يوجد ملف إعدادات مخفي داخل المجلد الحالي. اعرض محتويات المجلد بما فيها العناصر المخفية، ثم اقرأ الملف واكتشف رمز القضية.",tree:{"README.txt":"ملف إرشادات عام.","notes.txt":"لا تنسَ فحص الملفات التي تبدأ بنقطة.",".casekey":"CASE-ORBIT-27"} ,target:".casekey",answer:"cat .casekey",hint:"ابدأ بـ ls -a. الخيار -a يعرض الأسماء التي تبدأ بنقطة."},
+{type:"بحث متداخل",diff:"متوسط",brief:"الملف المطلوب ليس في المجلد الحالي، بل داخل أحد المجلدات الفرعية. اعثر على الملف المسمى .access_note واقرأ محتواه.",tree:{"docs/guide.txt":"افحص المجلدات الفرعية.","docs/.access_note":"PATH-FOUND-814","cache/tmp.txt":"بيانات مؤقتة","images/readme.txt":"لا شيء هنا."},target:"docs/.access_note",answer:"find . -name '.access_note' ثم cat docs/.access_note",hint:"استخدم find للبحث بالاسم داخل الشجرة."},
+{type:"تمييز الملف",diff:"متوسط",brief:"هناك ملف مخفي بامتداد مضلل. استخدم file لمعرفة نوعه الحقيقي، ثم اقرأ محتواه إذا كان نصياً.",tree:{".picture.jpg":"هذا في الحقيقة ملف نصي: FORMAT-IS-TEXT-55","photo.jpg":"[بيانات صورة افتراضية]","readme.txt":"افحص نوع الملف قبل الحكم عليه."},target:".picture.jpg",answer:"file .picture.jpg ثم cat .picture.jpg",hint:"امتداد الملف لا يثبت نوعه دائماً. جرّب file."},
+{type:"البحث داخل المحتوى",diff:"متوسط",brief:"توجد عدة ملفات ملاحظات. ابحث عن الكلمة المفتاحية ORCHID داخل الملفات، وحدد الملف الذي يحتوي عليها ثم اقرأه.",tree:{".old_log":"nothing important","logs/today.txt":"routine check completed","logs/hidden.txt":"marker ORCHID-602 located","logs/archive.txt":"marker removed"},target:"logs/hidden.txt",answer:"grep ORCHID logs/hidden.txt ثم cat logs/hidden.txt",hint:"grep يبحث عن كلمة داخل محتوى ملف."},
+{type:"تحقيق الصلاحيات والبيانات",diff:"صعب",brief:"سجّل الملف المخفي الذي يحمل بيانات القضية. استخدم stat لفحص بياناته الوصفية، ثم اعرض محتواه.",tree:{".audit_record":"AUDIT-COMPLETE-903","report.txt":"تقرير عام","backup/.old":"نسخة قديمة"},target:".audit_record",answer:"stat .audit_record ثم cat .audit_record",hint:"stat يعرض معلومات الملف مثل الحجم ووقت التعديل في المحاكاة."},
+{type:"تحديد المسار",diff:"صعب",brief:"أنت داخل مجلد فرعي. اعرف موقعك الحالي، ارجع إلى المجلد الأب، ثم اعثر على الملف المخفي .root_signal.",tree:{"workspace/current.txt":"أنت في مجلد workspace/session.","workspace/.root_signal":"ROOT-TRACE-118","workspace/session/task.txt":"ارجع مستوى واحداً."},target:"workspace/.root_signal",answer:"pwd ثم cd .. ثم ls -a أو find . -name '.root_signal'",hint:"pwd يعرض المسار الحالي، و cd .. يصعد مستوى واحداً."},
+{type:"تجميع الأدلة",diff:"صعب",brief:"تحتوي ملفات متعددة على أجزاء من رمز. ابحث عن كلمة PART في الملفات، ثم اجمع الأجزاء بالترتيب الرقمي.",tree:{".part_2":"BETA","part_1.txt":"ALPHA","archive/.part_3":"GAMMA","readme":"رتّب الأجزاء حسب الرقم."},target:"combined",answer:"grep PART ... (افحص الملفات) ثم اجمع: ALPHA-BETA-GAMMA",hint:"استخدم ls -a و find، ثم cat لكل ملف. لاحظ أرقام أسماء الملفات."}
+];
+let current=null,score=0,solved=0,seconds=300,remaining=300,solvedThis=false,cwd=".";
+function log(s){$("log").innerHTML+="<br>["+new Date().toLocaleTimeString("ar-IQ")+"] "+s;$("log").scrollTop=$("log").scrollHeight}
+function choose(){current=cases[Math.floor(Math.random()*cases.length)];solvedThis=false;cwd=".";seconds=300;remaining=300;
+$("brief").textContent=current.brief;$("difficulty").textContent="الصعوبة: "+current.diff;$("category").textContent=current.type;$("missionNo").textContent="CASE "+String(Math.floor(Math.random()*900)+100);
+renderTree();$("output").textContent="Case loaded.\nVirtual directory: /home/guest/case_files\nTry: ls -a";$("feedback").textContent="ابدأ بفحص نظام الملفات. يمكنك استخدام الأوامر الموجودة في القائمة المرجعية.";log("New mission loaded: "+current.type);updateStats()}
+function renderTree(){let html=".",keys=Object.keys(current.tree);keys.forEach(k=>{let depth=(k.match(/\//g)||[]).length;let name=k.split("/").pop();html+="\n"+"  ".repeat(depth)+(name.startsWith(".")?"<span class='hidden'>"+esc(name)+"</span>":"<span class='file'>"+esc(name)+"</span>")+(k.endsWith("/")?" <span class='folder'>[DIR]</span>":"")});$("tree").innerHTML=html}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function print(s){let o=$("output");o.textContent+="\n"+s;o.scrollTop=o.scrollHeight}
+function norm(s){return s.trim().replace(/^['"]|['"]$/g,"")}
+function run(){
+ let raw=$("cmd").value.trim();if(!raw)return;$("cmd").value="";print("guest@termux:~$ "+raw);
+ let p=raw.split(/\s+/),c=p[0],arg=p.slice(1).join(" ");
+ if(c==="help"){print("Supported: ls -a | pwd | cd .. | cd DIR | find . -name NAME | cat FILE | file FILE | stat FILE | grep WORD FILE");return}
+ if(c==="pwd"){print("/home/guest/case_files"+(cwd!=="."?"/"+cwd:""));return}
+ if(c==="ls"){let prefix=cwd==="."?"":cwd+"/";let dirs=new Set(),files=[];Object.keys(current.tree).forEach(k=>{if(!k.startsWith(prefix))return;let rest=k.slice(prefix.length);if(rest.includes("/"))dirs.add(rest.split("/")[0]+"/");else if(p.includes("-a")||!rest.startsWith("."))files.push(rest)});print([...dirs,...files].sort().join("  ")||"(empty)");return}
+ if(c==="cd"){if(!arg||arg===".."){cwd=".";print("Moved to /home/guest/case_files");return}let d=norm(arg).replace(/\/$/,"");if(Object.keys(current.tree).some(k=>k.startsWith(d+"/"))){cwd=d;print("Directory changed: "+cwd)}else print("cd: no such directory: "+arg);return}
+ if(c==="find"){let m=raw.match(/-name\s+(.+)$/);if(!m){print("Usage: find . -name 'filename'");return}let name=norm(m[1]);let found=Object.keys(current.tree).filter(k=>k.split("/").pop()===name);print(found.length?found.join("\n"):"No matching files.");return}
+ if(c==="cat"||c==="file"||c==="stat"){let f=norm(arg).replace(/^\.\//,"");if(!current.tree[f]){print(c+": cannot access '"+arg+"': No such file");return}if(c==="cat")print(current.tree[f]);if(c==="file")print(f+": "+(current.tree[f].startsWith("[")?"simulated binary data":"ASCII text"));if(c==="stat")print("File: "+f+"\nType: regular file\nSize: "+current.tree[f].length+" bytes\nPermissions: -rw-------\nFilesystem: virtual");return}
+ if(c==="grep"){let a=raw.match(/^grep\s+(\S+)\s+(.+)$/);if(!a){print("Usage: grep WORD FILE");return}let f=norm(a[2]);if(!current.tree[f]){print("grep: "+f+": No such file");return}let content=current.tree[f];print(content.includes(a[1])?f+":"+content:"No matches found.");return}
+ print("command not found: "+c+"\nاكتب help لعرض الأوامر المدعومة.");
+}
+function check(){if(solvedThis){$("feedback").textContent="تم حل هذا اللغز بالفعل.";return}let text=$("output").textContent;
+let ok=current.target==="combined"?(text.includes("ALPHA")&&text.includes("BETA")&&text.includes("GAMMA")):text.includes(current.tree[current.target]);
+if(ok){solvedThis=true;score+=current.diff==="سهل"?10:current.diff==="متوسط"?20:30;solved++;$("feedback").textContent="✓ تم التحقق: الأدلة المطلوبة ظهرت في مخرجات الطرفية. أحسنت.";log("Mission solved.");updateStats()}else{$("feedback").textContent="لم يظهر الدليل المطلوب بعد. افحص المسارات والملفات، ثم أعد المحاولة.";log("Solution check: evidence not found.")}}
+function updateStats(){$("score").textContent=score;$("solved").textContent=solved;$("level").textContent=solved>=8?"متقدم":solved>=3?"متوسط":"مبتدئ"}
+$("run").onclick=run;$("cmd").addEventListener("keydown",e=>{if(e.key==="Enter")run()});
+$("hintBtn").onclick=()=>{$("feedback").textContent="تلميح: "+current.hint;log("Hint requested.")};
+$("checkBtn").onclick=check;$("nextBtn").onclick=choose;
+setInterval(()=>{remaining--;if(remaining<=0){choose();$("feedback").textContent="تم إنشاء قضية جديدة تلقائياً بعد انتهاء دورة الخمس دقائق."}let m=String(Math.floor(remaining/60)).padStart(2,"0"),s=String(remaining%60).padStart(2,"0");$("timer").textContent=m+":"+s;$("bar").style.width=((300-remaining)/300*100)+"%"},1000);
+choose();
+})();
+</script>
+</body>
+</html>
