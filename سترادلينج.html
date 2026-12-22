@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STRADDLING // Cipher Terminal</title>
+<style>
+:root{--bg:#080d12;--panel:#0d151d;--line:#203541;--green:#a8ffbf;--muted:#78909b;--cyan:#68d9e8;--red:#ff647c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#17303a 0%,#080d12 58%);color:#dce8e8;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1050px;margin:auto;padding:22px}
+header{border-bottom:1px solid var(--line);padding:10px 0 20px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-family:Consolas,monospace;direction:ltr;text-align:left}
+.brand b{display:block;color:var(--green);letter-spacing:4px;font-size:clamp(20px,4vw,30px)}
+.brand small{color:var(--muted);letter-spacing:2px}
+.status{font:12px Consolas,monospace;color:var(--green);border:1px solid #28563d;padding:8px 11px;direction:ltr}
+h1{font-size:22px;margin:25px 0 8px}
+.sub{color:var(--muted);line-height:1.8;font-size:13px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.panel{background:linear-gradient(145deg,#101b24,#0b1219);border:1px solid var(--line);padding:17px;border-radius:8px;box-shadow:0 12px 35px #0005}
+.panel h2{font-size:15px;color:var(--cyan);margin:0 0 14px}
+label{display:block;color:#9bb0b8;font-size:12px;margin:12px 0 7px}
+textarea{width:100%;min-height:145px;resize:vertical;background:#070c11;color:#dfffea;border:1px solid #263b45;border-radius:5px;padding:13px;font:14px/1.8 Consolas,monospace;outline:none;direction:ltr;text-align:left}
+textarea:focus{border-color:#55a8a8;box-shadow:0 0 0 2px #55a8a822}
+.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+button{background:#14252c;color:var(--green);border:1px solid #37616a;border-radius:4px;padding:10px 15px;font-weight:bold;cursor:pointer}
+button.primary{background:#173b35;border-color:#4b9c77}
+button:hover{filter:brightness(1.25)}
+.output{min-height:145px;white-space:pre-wrap;overflow-wrap:anywhere;background:#070c11;border:1px solid #263b45;border-radius:5px;padding:13px;color:var(--green);font:14px/1.8 Consolas,monospace;direction:ltr;text-align:left}
+.note{font-size:12px;color:var(--muted);line-height:1.8;margin-top:12px}
+.tablepanel{margin-top:15px}
+table{border-collapse:collapse;width:100%;direction:ltr;font:13px Consolas,monospace;text-align:center}
+th,td{border:1px solid #263b45;padding:8px 5px}
+th{color:var(--cyan);background:#13212a}
+td{color:#d9e8e5}
+.footer{color:#526873;font:11px Consolas,monospace;text-align:center;margin:22px 0 5px;direction:ltr}
+#msg{min-height:20px;color:var(--green);font-size:12px;margin-top:8px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.wrap{padding:14px}.status{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><b>STRADDLING</b><small>FIELD CIPHER TERMINAL // 01</small></div>
+  <div class="status">● SYSTEM READY</div>
+</header>
+<h1>محطة تشفير سترادلينغ</h1>
+<p class="sub">أداة تعليمية مستقلة لتشفير النص وفكّه باستخدام <b>Straddling Checkerboard</b>، وهي شيفرة استبدال رقمية كلاسيكية. تعمل محلياً داخل المتصفح ولا ترسل النصوص إلى أي خادم.</p>
+
+<div class="grid">
+  <section class="panel">
+    <h2>01 / مُدخل النص</h2>
+    <label for="plain">النص المراد تشفيره — أحرف إنجليزية A–Z</label>
+    <textarea id="plain" placeholder="ENTER PLAINTEXT HERE..."></textarea>
+    <div class="buttons">
+      <button class="primary" onclick="encryptText()">تشفير النص</button>
+      <button onclick="clearAll()">مسح الحقول</button>
+    </div>
+    <p class="note">تُحوَّل الأحرف إلى أرقام. المسافة بين الكلمات تُمثّل بالرمز /، وتُحوَّل الأحرف إلى صيغة كبيرة تلقائياً.</p>
+  </section>
+  <section class="panel">
+    <h2>02 / ناتج التشفير</h2>
+    <label>النص الرقمي المشفّر</label>
+    <div class="output" id="cipher" aria-live="polite">WAITING FOR INPUT...</div>
+    <div class="buttons">
+      <button onclick="copyOutput('cipher')">نسخ الشيفرة</button>
+      <button onclick="moveToDecode()">نقل إلى فك التشفير ↓</button>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>03 / فك التشفير</h2>
+    <label for="coded">أدخل الشيفرة الرقمية</label>
+    <textarea id="coded" placeholder="مثال:  4 2 1 6 3 / 5 2 7"></textarea>
+    <div class="buttons">
+      <button class="primary" onclick="decryptText()">فك التشفير</button>
+      <button onclick="copyOutput('decoded')">نسخ النص المفكوك</button>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>04 / النص بعد فك التشفير</h2>
+    <label>النص المستعاد</label>
+    <div class="output" id="decoded" aria-live="polite">AWAITING CIPHER...</div>
+    <div id="msg"></div>
+    <p class="note">إذا كانت الشيفرة غير مكتملة أو احتوت على رقم غير صالح، ستظهر رسالة توضح موضع الخطأ.</p>
+  </section>
+</div>
+
+<section class="panel tablepanel">
+  <h2>05 / جدول المفتاح المستخدم</h2>
+  <p class="note">هذا المثال يستخدم بادئتين رقميتين هما 2 و6. الأحرف في الصف العلوي تُشفّر برقم واحد، أما أحرف الصفين الآخرين فتُشفّر بالبادئة ثم رقم العمود.</p>
+  <table>
+    <thead><tr><th>ROW / PREFIX</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead>
+    <tbody>
+      <tr><th>TOP</th><td>E</td><td>T</td><td>A</td><td>O</td><td>N</td><td>R</td><td>I</td><td>S</td><td>—</td><td>—</td></tr>
+      <tr><th>2</th><td>B</td><td>C</td><td>D</td><td>F</td><td>G</td><td>H</td><td>J</td><td>K</td><td>L</td><td>M</td></tr>
+      <tr><th>6</th><td>P</td><td>Q</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p class="note">ملاحظة: الصف العلوي مرتبط بالأرقام 0،1،3،4،5،7،8،9 بالترتيب؛ استُخدمت 2 و6 كبادئتين للصفين التاليين. هذا مفتاح تدريبي ثابت، ويجب استخدام المفتاح نفسه عند فك التشفير.</p>
+</section>
+<div class="footer">LOCAL MODE // CLASSICAL CRYPTOGRAPHY // NO NETWORK CONNECTION</div>
+</div>
+<script>
+const topDigits = ['0','1','3','4','5','7','8','9'];
+const topLetters = 'ETAONRIS';
+const row2 = 'BCDFGHJKLM';
+const row6 = 'PQUVWXYZ';
+const encodeMap = {};
+topLetters.split('').forEach((c,i)=>encodeMap[c]=topDigits[i]);
+row2.split('').forEach((c,i)=>encodeMap[c]='2'+i);
+row6.split('').forEach((c,i)=>encodeMap[c]='6'+i);
+
+function encryptText(){
+  const raw=document.getElementById('plain').value.toUpperCase();
+  const cleaned=raw.replace(/[^A-Z ]/g,'');
+  const tokens=[];
+  for(const ch of cleaned){
+    if(ch===' '){if(tokens.length && tokens[tokens.length-1]!=='/')tokens.push('/');}
+    else tokens.push(encodeMap[ch]);
+  }
+  while(tokens[tokens.length-1]==='/')tokens.pop();
+  document.getElementById('cipher').textContent=tokens.join(' ') || 'NO VALID INPUT';
+  document.getElementById('coded').value=tokens.join(' ');
+  const removed=raw.replace(/[A-Z ]/g,'');
+  document.getElementById('msg').textContent=removed ? 'تنبيه: تم تجاهل الرموز غير المدعومة.' : 'تم التشفير باستخدام المفتاح الظاهر أدناه.';
+}
+function decryptText(){
+  const input=document.getElementById('coded').value.trim();
+  const parts=input.split(/\s+/).filter(Boolean);
+  let result='';
+  try{
+    for(let i=0;i<parts.length;i++){
+      const token=parts[i];
+      if(token==='/'){result+=' ';continue;}
+      if(!/^\d+$/.test(token))throw new Error('رمز غير رقمي: '+token);
+      let j=0;
+      while(j<token.length){
+        const d=token[j];
+        if(d==='2'||d==='6'){
+          if(j+1>=token.length)throw new Error('بادئة غير مكتملة عند: '+token);
+          const n=Number(token[j+1]);
+          const alphabet=d==='2'?row2:row6;
+          if(n>=alphabet.length)throw new Error('موضع غير صالح: '+d+token[j+1]);
+          result+=alphabet[n];j+=2;
+        }else{
+          const idx=topDigits.indexOf(d);
+          if(idx<0)throw new Error('رقم غير صالح: '+d);
+          result+=topLetters[idx];j++;
+        }
+      }
+    }
+    document.getElementById('decoded').textContent=result||'EMPTY RESULT';
+    document.getElementById('msg').textContent='اكتمل فك التشفير.';
+  }catch(e){
+    document.getElementById('decoded').textContent='DECODE ERROR';
+    document.getElementById('msg').textContent=e.message;
+  }
+}
+function clearAll(){
+  ['plain','coded'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('cipher').textContent='WAITING FOR INPUT...';
+  document.getElementById('decoded').textContent='AWAITING CIPHER...';
+  document.getElementById('msg').textContent='';
+}
+function copyOutput(id){
+  const value=id==='cipher'?document.getElementById(id).textContent:document.getElementById(id).textContent;
+  if(!value || value.includes('WAITING') || value.includes('AWAITING'))return;
+  navigator.clipboard?.writeText(value).then(()=>document.getElementById('msg').textContent='تم النسخ.').catch(()=>document.getElementById('msg').textContent='تعذر النسخ تلقائياً؛ حدّد النص وانسخه يدوياً.');
+}
+function moveToDecode(){document.getElementById('coded').value=document.getElementById('cipher').textContent;}
+</script>
+</body>
+</html>
