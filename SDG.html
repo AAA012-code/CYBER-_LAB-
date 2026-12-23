@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STRADDLING-CB // نظام التشفير الاستخباراتي</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo for Arabic UI & JetBrains Mono for Tactical Codes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tactical: {
+              bg: '#050d08',
+              panel: '#0a1710',
+              panelLight: '#0f2218',
+              border: '#1a3c28',
+              accent: '#00e676',
+              emerald: '#10b981',
+              dim: '#4a7c5f',
+            }
+          },
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* خلفية استخباراتية مع شبكة دقيقة */
+    body {
+      background-color: #050d08;
+      background-image: 
+        linear-gradient(to right, rgba(26, 60, 40, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26, 60, 40, 0.22) 1px, transparent 1px),
+        radial-gradient(circle at 50% 0%, rgba(0, 230, 118, 0.08) 0%, transparent 60%);
+      background-size: 28px 28px, 28px 28px, 100% 100%;
+      color: #d1fae5;
+      min-height: 100vh;
+    }
+
+    /* تأثير التوهج الفوسفوري الخافت */
+    .glow-border {
+      box-shadow: 0 0 15px rgba(0, 230, 118, 0.07), inset 0 0 12px rgba(0, 230, 118, 0.03);
+    }
+
+    .glow-text {
+      text-shadow: 0 0 10px rgba(0, 230, 118, 0.55);
+    }
+
+    /* تمييز الخلايا النشطة في الجدول */
+    .cell-active {
+      background-color: rgba(0, 230, 118, 0.22) !important;
+      border-color: #00e676 !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 14px rgba(0, 230, 118, 0.55), inset 0 0 8px rgba(0, 230, 118, 0.3);
+      transform: scale(1.06);
+      z-index: 10;
+    }
+
+    .cell-header-active {
+      background-color: rgba(16, 185, 129, 0.3) !important;
+      color: #00e676 !important;
+      border-color: #00e676 !important;
+    }
+
+    /* شريط التمرير المخصص */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050d08;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1a3c28;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10b981;
+    }
+
+    /* وميض مؤشر الحالة */
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; box-shadow: 0 0 8px #00e676; }
+      50% { opacity: 0.35; box-shadow: 0 0 2px #00e676; }
+    }
+    .status-dot {
+      animation: pulse-dot 2s infinite ease-in-out;
+    }
+
+    /* انتقال سلس للخلايا */
+    .matrix-cell {
+      transition: all 0.18s ease-out;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- شريط الحالة العلوي الاستخباراتي -->
+  <header class="border-b border-tactical-border bg-tactical-panel/90 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-tactical-accent status-dot"></span>
+        <span dir="ltr" class="font-mono text-xs sm:text-sm font-bold tracking-wider text-tactical-accent glow-text">
+          SYSTEM: ONLINE // PROTOCOL: STRADDLING-CB
+        </span>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-mono text-emerald-400/80" dir="ltr">
+        <span>MATRIX: 9×11 CUSTOM</span>
+        <span class="hidden sm:inline text-tactical-border">|</span>
+        <span id="live-clock" class="hidden sm:inline">00:00:00 UTC</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="max-w-7xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+
+    <!-- عنوان الأداة -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-tactical-border pb-5">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/70 border border-tactical-border text-xs text-emerald-400 font-mono mb-3" dir="ltr">
+          <span>CLASSIFICATION: TOP SECRET</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          شيفرة سترادلينج <span class="text-tactical-accent font-mono text-xl sm:text-2xl font-bold">(Straddling Checkerboard)</span>
+        </h1>
+        <p class="text-sm text-emerald-200/70 mt-1.5 max-w-2xl">
+          منصة تشفير وفك تشفير تفاعلية مبنية على المصفوفة المخصصة المرفقة (11 عموداً بما فيها عمودي الرقم <span class="font-mono text-emerald-400">9</span> والخلية المركبة <span class="font-mono text-emerald-400">Y, Z1</span>).
+        </p>
+      </div>
+      <!-- إشعار تفاعلي لحالة الخلية المختارة -->
+      <div class="bg-tactical-panel border border-tactical-border rounded-xl px-4 py-3 min-w-[230px] glow-border flex items-center justify-between gap-4">
+        <div>
+          <div class="text-[11px] text-emerald-400/70 font-semibold">الخلية المحددة</div>
+          <div id="selected-cell-char" class="font-mono text-lg font-bold text-white" dir="ltr">--</div>
+        </div>
+        <div class="text-left" dir="ltr">
+          <div class="text-[11px] text-emerald-400/70 font-mono">COORD / CODE</div>
+          <div id="selected-cell-code" class="font-mono text-lg font-bold text-tactical-accent glow-text">--</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. قسم عرض الجدول (مصفوفة التشفير) -->
+    <section class="bg-tactical-panel border border-tactical-border rounded-2xl p-4 sm:p-5 glow-border">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-1.5 h-5 bg-tactical-accent rounded-full"></span>
+          <h2 class="text-base sm:text-lg font-bold text-white">مصفوفة التشفير المعتمدة</h2>
+          <span class="text-xs font-mono text-emerald-400/70 bg-emerald-950/60 border border-tactical-border px-2 py-0.5 rounded" dir="ltr">
+            9 ROWS × 11 COLS
+          </span>
+        </div>
+        <p class="text-xs text-emerald-300/70">
+          مرّر المؤشر أو انقر على أي خلية لمعرفة رمزها الرقمي وإضافتها.
+        </p>
+      </div>
+
+      <!-- الجدول مع تمرير أفقي سلس للشاشات الصغيرة -->
+      <div class="overflow-x-auto pb-2" dir="ltr">
+        <table id="checkerboard-table" class="w-full min-w-[680px] border-separate border-spacing-1 text-center font-mono">
+          <!-- سيتم توليد الجدول بالكامل عبر JavaScript لضمان الدقة التامة -->
+        </table>
+      </div>
+
+      <!-- ملاحظة حول عمود 9 المكرر -->
+      <div class="mt-3 pt-3 border-t border-tactical-border/70 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-300/70">
+        <div>
+          <span class="text-tactical-accent font-bold">ملاحظة فنية:</span>
+          يحتوي الجدول المرفق على عمودين برقم <span class="font-mono text-white">9</span> (العمود 10 و11). في التشفير يُستخدم الرمز <span class="font-mono text-emerald-300">[صف+9]</span> لكليهما، وفي فك التشفير يتم عرض الخيارين عند وجود تطابق مع العمود المكرر أو معالجة <span class="font-mono text-emerald-300">9b</span> عند التمييز.
+        </div>
+        <div class="flex items-center gap-3 font-mono text-[11px]" dir="ltr">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-tactical-accent/30 border border-tactical-accent inline-block"></span>ACTIVE</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-tactical-panelLight border border-tactical-border inline-block"></span>STANDBY</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 & 3. قسم التشفير وفك التشفير -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- بطاقة التشفير (Encryption) -->
+      <div class="bg-tactical-panel border border-tactical-border rounded-2xl p-5 glow-border flex flex-col justify-between space-y-4">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-5 bg-tactical-accent rounded-full"></span>
+              <h2 class="text-lg font-bold text-white">التشفير <span class="font-mono text-xs text-emerald-400">(ENCRYPT)</span></h2>
+            </div>
+
+            <!-- خيار التعامل مع الحروف المكررة -->
+            <div class="flex items-center gap-2 bg-tactical-bg border border-tactical-border rounded-lg p-1 text-xs">
+              <button type="button" id="mode-first" class="px-2.5 py-1 rounded-md font-semibold transition-all bg-emerald-600/30 text-tactical-accent border border-tactical-accent/40">
+                أول مطابقة
+              </button>
+              <button type="button" id="mode-random" class="px-2.5 py-1 rounded-md font-semibold transition-all text-emerald-300/70 hover:text-white border border-transparent">
+                عشوائي / تمويه
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="plain-input" class="block text-xs font-semibold text-emerald-300/90 mb-1.5">
+              النص العادي (أحرف إنجليزية A-Z أو الرقم 1):
+            </label>
+            <textarea
+              id="plain-input"
+              rows="3"
+              dir="ltr"
+              placeholder="مثال: SECRET MESSAGE 1"
+              class="w-full rounded-xl bg-tactical-bg border border-tactical-border focus:border-tactical-accent focus:outline-none focus:ring-1 focus:ring-tactical-accent/50 p-3 font-mono text-sm sm:text-base text-white placeholder:text-emerald-700 uppercase tracking-wider resize-none"
+            ></textarea>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="cipher-output" class="text-xs font-semibold text-emerald-300/90">
+                الشيفرة الرقمية الناتجة:
+              </label>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="copyText('cipher-output', 'تم نسخ الشيفرة الرقمية')"
+                  class="text-xs font-mono px-2.5 py-1 rounded-lg bg-emerald-950 hover:bg-emerald-900 border border-tactical-border hover:border-tactical-accent text-emerald-300 transition-colors cursor-pointer"
+                >
+                  نسخ
+                </button>
+                <button
+                  type="button"
+                  onclick="clearEncrypt()"
+                  class="text-xs font-mono px-2.5 py-1 rounded-lg bg-tactical-bg hover:bg-red-950/50 border border-tactical-border hover:border-red-500/60 text-emerald-400/80 hover:text-red-300 transition-colors cursor-pointer"
+                >
+                  مسح
+                </button>
+              </div>
+            </div>
+            <div
+              id="cipher-output"
+              dir="ltr"
+              class="w-full min-h-[76px] rounded-xl bg-tactical-bg/80 border border-tactical-border p-3 font-mono text-base sm:text-lg text-tactical-accent glow-text break-all tracking-widest flex items-center"
+            ></div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="btn-encrypt-run"
+          class="w-full py-2.5 rounded-xl bg-emerald-600/25 hover:bg-emerald-500/35 border border-tactical-accent/60 text-tactical-accent font-bold text-sm tracking-wide transition-all cursor-pointer flex items-center justify-center gap-2"
+        >
+          <span>تنفيذ التشفير وتحديث التمويه</span>
+        </button>
+      </div>
+
+      <!-- بطاقة فك التشفير (Decryption) -->
+      <div class="bg-tactical-panel border border-tactical-border rounded-2xl p-5 glow-border flex flex-col justify-between space-y-4">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-5 bg-emerald-400 rounded-full"></span>
+              <h2 class="text-lg font-bold text-white">فك التشفير <span class="font-mono text-xs text-emerald-400">(DECRYPT)</span></h2>
+            </div>
+
+            <!-- وضع فك التشفير -->
+            <div class="flex items-center gap-2 bg-tactical-bg border border-tactical-border rounded-lg p-1 text-xs">
+              <button type="button" id="dec-mode-standard" class="px-2.5 py-1 rounded-md font-semibold transition-all bg-emerald-600/30 text-tactical-accent border border-tactical-accent/40">
+                أزواج (صف+عمود)
+              </button>
+              <button type="button" id="dec-mode-straddling" class="px-2.5 py-1 rounded-md font-semibold transition-all text-emerald-300/70 hover:text-white border border-transparent">
+                سترادلينج مباشر
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="cipher-input" class="block text-xs font-semibold text-emerald-300/90 mb-1.5">
+              سلسلة الأرقام المشفرة (أرقام 0-9):
+            </label>
+            <textarea
+              id="cipher-input"
+              rows="3"
+              dir="ltr"
+              placeholder="مثال: 00 30 11 53 05"
+              class="w-full rounded-xl bg-tactical-bg border border-tactical-border focus:border-tactical-accent focus:outline-none focus:ring-1 focus:ring-tactical-accent/50 p-3 font-mono text-sm sm:text-base text-white placeholder:text-emerald-700 tracking-widest resize-none"
+            ></textarea>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="plain-output" class="text-xs font-semibold text-emerald-300/90">
+                النص المفكوك:
+              </label>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="copyText('plain-output', 'تم نسخ النص المفكوك')"
+                  class="text-xs font-mono px-2.5 py-1 rounded-lg bg-emerald-950 hover:bg-emerald-900 border border-tactical-border hover:border-tactical-accent text-emerald-300 transition-colors cursor-pointer"
+                >
+                  نسخ
+                </button>
+                <button
+                  type="button"
+                  onclick="clearDecrypt()"
+                  class="text-xs font-mono px-2.5 py-1 rounded-lg bg-tactical-bg hover:bg-red-950/50 border border-tactical-border hover:border-red-500/60 text-emerald-400/80 hover:text-red-300 transition-colors cursor-pointer"
+                >
+                  مسح
+                </button>
+              </div>
+            </div>
+            <div
+              id="plain-output"
+              dir="ltr"
+              class="w-full min-h-[76px] rounded-xl bg-tactical-bg/80 border border-tactical-border p-3 font-mono text-base sm:text-lg text-white break-all tracking-widest flex items-center"
+            ></div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="btn-decrypt-run"
+          class="w-full py-2.5 rounded-xl bg-emerald-950/90 hover:bg-emerald-900/90 border border-tactical-border hover:border-tactical-accent text-emerald-200 font-bold text-sm tracking-wide transition-all cursor-pointer flex items-center justify-center gap-2"
+        >
+          <span>تحليل وفك الشيفرة</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. سجل العمليات (Decryption / Encryption Log) -->
+    <section class="bg-tactical-panel border border-tactical-border rounded-2xl p-5 glow-border">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-1.5 h-5 bg-emerald-500 rounded-full"></span>
+          <h2 class="text-base sm:text-lg font-bold text-white">سجل العمليات <span class="font-mono text-xs text-emerald-400">(LIVE LOG)</span></h2>
+        </div>
+        <button
+          type="button"
+          onclick="clearLog()"
+          class="text-xs font-mono px-2.5 py-1 rounded-lg bg-tactical-bg hover:bg-emerald-950 border border-tactical-border text-emerald-400 transition-colors cursor-pointer"
+        >
+          تفريغ السجل
+        </button>
+      </div>
+
+      <div
+        id="operation-log"
+        dir="ltr"
+        class="bg-tactical-bg border border-tactical-border rounded-xl p-3.5 font-mono text-xs sm:text-sm max-h-56 overflow-y-auto space-y-1.5 text-emerald-300/90"
+      >
+        <div class="text-emerald-600">[SYSTEM] READY. AWAITING INPUT SIGNAL...</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- صندوق الرسائل (بديل alert) -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+    <div class="bg-emerald-950 border border-tactical-accent text-tactical-accent px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm shadow-[0_0_20px_rgba(0,230,118,0.3)] flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-tactical-accent"></span>
+      <span id="toast-message">تم التنفيذ</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * مصفوفة شيفرة سترادلينج المطابقة تماماً للصورة المرفقة:
+     * الأعمدة (11 عمود): 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 9
+     */
+    const COL_HEADERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '9'];
+
+    const MATRIX_ROWS = [
+      { row: '0', cells: ['P', 'L', 'U', 'R', 'A', 'T', 'E', '', '', '', 'S'] },
+      { row: '3', cells: ['A', 'B', 'C', 'C', 'C', 'D', 'F', 'B', 'S', 'N', 'F'] },
+      { row: '1', cells: ['G', 'H', 'H', 'I', 'I', 'I', 'J', 'A', 'K', 'B', 'K'] },
+      { row: '5', cells: ['L', 'M', 'M', 'N', 'P', 'Q', 'R', 'T', 'T', 'E', 'H'] },
+      { row: '2', cells: ['U', 'V', 'R', 'W', 'X', 'Y', 'Z', 'R', 'E', 'U', 'Y'] },
+      { row: '6', cells: ['E', 'D', 'Q', 'A', 'B', 'F', 'J', 'Y', 'Z', '1', 'A'] },
+      { row: '7', cells: ['E', 'G', 'H', 'B', 'H', 'Z', 'S', 'A', 'T', 'Y, Z1', 'T'] },
+      { row: '8', cells: ['R', 'E', 'K', 'X', 'M', 'M', 'P', 'Q', 'J', 'R', 'E'] },
+      { row: '9', cells: ['P', 'Z', 'S', 'L', 'G', 'U', 'V', 'R', 'O', 'U', 'Z'] },
+    ];
+
+    // حالات التطبيق
+    let encryptMode = 'first'; // 'first' | 'random'
+    let decryptMode = 'standard'; // 'standard' (pairs) | 'straddling'
+
+    // خرائط البحث السريع
+    const charToCoords = new Map(); // حرف -> مصفوفة من { rIdx, cIdx, row, col, code, display }
+
+    /**
+     * بناء خريطة البحث من المصفوفة
+     */
+    function buildLookupMaps() {
+      charToCoords.clear();
+      MATRIX_ROWS.forEach((rowObj, rIdx) => {
+        rowObj.cells.forEach((rawVal, cIdx) => {
+          if (!rawVal) return;
+          const colLabel = COL_HEADERS[cIdx];
+          const code = rowObj.row + colLabel;
+
+          // دعم الخلية المركبة "Y, Z1"
+          const tokens = rawVal.includes(',')
+            ? ['Y', 'Z', '1', 'Z1']
+            : [rawVal.trim().toUpperCase()];
+
+          tokens.forEach((token) => {
+            if (!charToCoords.has(token)) {
+              charToCoords.set(token, []);
+            }
+            charToCoords.get(token).push({
+              rIdx,
+              cIdx,
+              row: rowObj.row,
+              col: colLabel,
+              code,
+              display: rawVal
+            });
+          });
+        });
+      });
+    }
+
+    /**
+     * رسم جدول المصفوفة التفاعلي في HTML
+     */
+    function renderMatrixTable() {
+      const table = document.getElementById('checkerboard-table');
+      let html = '';
+
+      // رأس الأعمدة
+      html += '<thead><tr>';
+      html += '<th class="p-2 rounded-lg bg-tactical-panelLight border border-tactical-border text-emerald-400 text-xs font-bold tracking-wider">ROW \\ COL</th>';
+      COL_HEADERS.forEach((col, cIdx) => {
+        const isDup9 = cIdx === 10;
+        html += `<th id="col-hdr-${cIdx}" class="p-2 min-w-[46px] rounded-lg bg-tactical-panelLight border border-tactical-border text-tactical-accent font-bold text-sm transition-all">
+          ${col}${isDup9 ? '<sup class="text-[9px] text-emerald-500 ml-0.5">b</sup>' : ''}
+        </th>`;
+      });
+      html += '</tr></thead>';
+
+      // صفوف البيانات
+      html += '<tbody>';
+      MATRIX_ROWS.forEach((rowObj, rIdx) => {
+        const isRow0 = rowObj.row === '0';
+        html += '<tr>';
+        html += `<th id="row-hdr-${rIdx}" class="p-2 rounded-lg bg-tactical-panelLight border border-tactical-border text-tactical-accent font-bold text-sm transition-all">
+          ${rowObj.row}
+        </th>`;
+
+        rowObj.cells.forEach((cellVal, cIdx) => {
+          const colLabel = COL_HEADERS[cIdx];
+          const code = rowObj.row + colLabel;
+          const isEmpty = cellVal === '';
+          const isMulti = cellVal.includes(',');
+
+          if (isEmpty) {
+            html += `<td class="p-2 rounded-lg bg-tactical-bg/50 border border-tactical-border/40 text-emerald-900 text-xs select-none">—</td>`;
+          } else {
+            html += `<td
+              id="cell-${rIdx}-${cIdx}"
+              data-r="${rIdx}"
+              data-c="${cIdx}"
+              data-code="${code}"
+              data-char="${cellVal}"
+              class="matrix-cell p-2 rounded-lg border ${isRow0 ? 'border-emerald-700/70 bg-emerald-950/35' : 'border-tactical-border bg-tactical-bg'} text-white font-bold ${isMulti ? 'text-[11px] leading-tight' : 'text-sm'} cursor-pointer hover:border-tactical-accent hover:bg-emerald-900/40 select-none"
+              title="الرمز: ${code} | القيمة: ${cellVal}"
+            >${cellVal}</td>`;
+          }
+        });
+
+        html += '</tr>';
+      });
+      html += '</tbody>';
+
+      table.innerHTML = html;
+
+      // ربط أحداث التفاعل (التمرير والنقر) بالخلايا
+      table.querySelectorAll('.matrix-cell').forEach((cell) => {
+        cell.addEventListener('mouseenter', () => {
+          const char = cell.getAttribute('data-char');
+          const code = cell.getAttribute('data-code');
+          updateSelectedIndicator(char, code);
+        });
+        cell.addEventListener('click', () => {
+          const char = cell.getAttribute('data-char');
+          const code = cell.getAttribute('data-code');
+          updateSelectedIndicator(char, code);
+          clearHighlights();
+          cell.classList.add('cell-active');
+          const r = cell.getAttribute('data-r');
+          const c = cell.getAttribute('data-c');
+          document.getElementById(`row-hdr-${r}`)?.classList.add('cell-header-active');
+          document.getElementById(`col-hdr-${c}`)?.classList.add('cell-header-active');
+          showToast(`الخلية: ${char}  |  الرمز: ${code}`);
+        });
+      });
+    }
+
+    /**
+     * تحديث بطاقة الخلية المحددة
+     */
+    function updateSelectedIndicator(char, code) {
+      document.getElementById('selected-cell-char').textContent = char || '--';
+      document.getElementById('selected-cell-code').textContent = code || '--';
+    }
+
+    /**
+     * إزالة التمييز (Highlight) عن جميع الخلايا
+     */
+    function clearHighlights() {
+      document.querySelectorAll('.cell-active').forEach(el => el.classList.remove('cell-active'));
+      document.querySelectorAll('.cell-header-active').forEach(el => el.classList.remove('cell-header-active'));
+    }
+
+    /**
+     * تمييز قائمة من الإحداثيات في الجدول
+     */
+    function highlightCoords(coordsList) {
+      clearHighlights();
+      coordsList.forEach(({ rIdx, cIdx }) => {
+        const cell = document.getElementById(`cell-${rIdx}-${cIdx}`);
+        if (cell) cell.classList.add('cell-active');
+        document.getElementById(`row-hdr-${rIdx}`)?.classList.add('cell-header-active');
+        document.getElementById(`col-hdr-${cIdx}`)?.classList.add('cell-header-active');
+      });
+    }
+
+    /**
+     * إضافة سطر جديد إلى سجل العمليات
+     */
+    function appendLog(type, message) {
+      const logBox = document.getElementById('operation-log');
+      const time = new Date().toLocaleTimeString('en-GB', { hour12: false });
+      const row = document.createElement('div');
+      const colorClass = type === 'ENC' ? 'text-tactical-accent' : type === 'DEC' ? 'text-emerald-300' : 'text-emerald-500';
+      row.innerHTML = `<span class="text-emerald-700">[${time}]</span> <span class="${colorClass} font-bold">[${type}]</span> ${message}`;
+      logBox.prepend(row);
+    }
+
+    function clearLog() {
+      document.getElementById('operation-log').innerHTML = '<div class="text-emerald-600">[SYSTEM] LOG CLEARED.</div>';
+    }
+
+    /**
+     * تنفيذ عملية التشفير
+     */
+    function runEncrypt(addToLog = true) {
+      const raw = document.getElementById('plain-input').value.toUpperCase();
+      const outputEl = document.getElementById('cipher-output');
+
+      if (!raw.trim()) {
+        outputEl.textContent = '';
+        clearHighlights();
+        return;
+      }
+
+      const codes = [];
+      const usedCoords = [];
+      const steps = [];
+
+      for (const ch of raw) {
+        if (ch === ' ') continue;
+        const matches = charToCoords.get(ch);
+        if (matches && matches.length > 0) {
+          const picked = encryptMode === 'random'
+            ? matches[Math.floor(Math.random() * matches.length)]
+            : matches[0];
+          codes.push(picked.code);
+          usedCoords.push(picked);
+          steps.push(`${ch} -> ${picked.code}`);
+        } else {
+          codes.push('??');
+          steps.push(`${ch} -> [UNKNOWN]`);
+        }
+      }
+
+      outputEl.textContent = codes.join(' ');
+      highlightCoords(usedCoords);
+
+      if (addToLog && steps.length > 0) {
+        appendLog('ENC', steps.join(' | '));
+      }
+    }
+
+    /**
+     * تنفيذ عملية فك التشفير
+     */
+    function runDecrypt(addToLog = true) {
+      const raw = document.getElementById('cipher-input').value.replace(/\s+/g, '');
+      const outputEl = document.getElementById('plain-output');
+
+      if (!raw) {
+        outputEl.textContent = '';
+        clearHighlights();
+        return;
+      }
+
+      const digits = raw.replace(/[^0-9]/g, '');
+      const rowHeadersSet = new Set(MATRIX_ROWS.map(r => r.row));
+      const resultChars = [];
+      const usedCoords = [];
+      const steps = [];
+
+      let i = 0;
+      while (i < digits.length) {
+        const d1 = digits[i];
+
+        if (decryptMode === 'straddling' && d1 === '0') {
+          // في الوضع المباشر، الصف 0 يُعامل كحرف مباشر إن وُجد عمود مطابق
+          const colIdx = parseInt(d1, 10);
+          const row0 = MATRIX_ROWS[0];
+          const val = row0.cells[colIdx] || '?';
+          resultChars.push(val);
+          usedCoords.push({ rIdx: 0, cIdx: colIdx });
+          steps.push(`${d1} -> ${val}`);
+          i += 1;
+          continue;
+        }
+
+        if (rowHeadersSet.has(d1) && i + 1 < digits.length) {
+          const d2 = digits[i + 1];
+          const rIdx = MATRIX_ROWS.findIndex(r => r.row === d1);
+          const rowObj = MATRIX_ROWS[rIdx];
+
+          // البحث عن جميع الأعمدة المطابقة للرقم الثاني (لدعم عمود 9 المكرر)
+          const matchingCols = [];
+          COL_HEADERS.forEach((col, cIdx) => {
+            if (col === d2) matchingCols.push(cIdx);
+          });
+
+          if (matchingCols.length > 0) {
+            const vals = [];
+            matchingCols.forEach(cIdx => {
+              const v = rowObj.cells[cIdx];
+              if (v) {
+                vals.push(v);
+                usedCoords.push({ rIdx, cIdx });
+              }
+            });
+
+            if (vals.length === 1) {
+              resultChars.push(vals[0]);
+              steps.push(`${d1}${d2} -> ${vals[0]}`);
+            } else if (vals.length > 1) {
+              // إظهار خياري العمود 9 بوضوح
+              const combined = `[${vals.join('/')}]`;
+              resultChars.push(combined);
+              steps.push(`${d1}${d2} -> ${combined}`);
+            } else {
+              resultChars.push('?');
+              steps.push(`${d1}${d2} -> [EMPTY]`);
+            }
+          } else {
+            resultChars.push('?');
+            steps.push(`${d1}${d2} -> [ERR]`);
+          }
+          i += 2;
+        } else {
+          // رقم مفرد متبقٍ
+          resultChars.push(`[${d1}?]`);
+          steps.push(`${d1} -> [INCOMPLETE]`);
+          i += 1;
+        }
+      }
+
+      outputEl.textContent = resultChars.join('');
+      highlightCoords(usedCoords);
+
+      if (addToLog && steps.length > 0) {
+        appendLog('DEC', steps.join(' | '));
+      }
+    }
+
+    /**
+     * نسخ النص إلى الحافظة بطريقة متوافقة مع جميع البيئات
+     */
+    function copyText(elementId, message) {
+      const el = document.getElementById(elementId);
+      const text = el.textContent.trim();
+      if (!text) {
+        showToast('لا يوجد نص للنسخ حالياً');
+        return;
+      }
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (e) {
+        showToast('تعذر النسخ التلقائي');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function clearEncrypt() {
+      document.getElementById('plain-input').value = '';
+      document.getElementById('cipher-output').textContent = '';
+      clearHighlights();
+    }
+
+    function clearDecrypt() {
+      document.getElementById('cipher-input').value = '';
+      document.getElementById('plain-output').textContent = '';
+      clearHighlights();
+    }
+
+    /**
+     * عرض رسالة منبثقة أنيقة (Toast) بدلاً من alert()
+     */
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-2');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-2');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    /**
+     * الساعة الرقمية بنظام UTC في الشريط العلوي
+     */
+    function startClock() {
+      const el = document.getElementById('live-clock');
+      const tick = () => {
+        const now = new Date();
+        el.textContent = now.toISOString().split('T')[1].slice(0, 8) + ' UTC';
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    // ربط أزرار التبديل والمدخلات
+    document.addEventListener('DOMContentLoaded', () => {
+      buildLookupMaps();
+      renderMatrixTable();
+      startClock();
+
+      // أزرار وضع التشفير
+      const modeFirstBtn = document.getElementById('mode-first');
+      const modeRandomBtn = document.getElementById('mode-random');
+
+      modeFirstBtn.addEventListener('click', () => {
+        encryptMode = 'first';
+        modeFirstBtn.className = 'px-2.5 py-1 rounded-md font-semibold transition-all bg-emerald-600/30 text-tactical-accent border border-tactical-accent/40';
+        modeRandomBtn.className = 'px-2.5 py-1 rounded-md font-semibold transition-all text-emerald-300/70 hover:text-white border border-transparent';
+        runEncrypt(false);
+      });
+
+      modeRandomBtn.addEventListener('click', () => {
+        encryptMode = 'random';
+        modeRandomBtn.className = 'px-2.5 py-1 rounded-md font-semibold transition-all bg-emerald-600/30 text-tactical-accent border border-tactical-accent/40';
+        modeFirstBtn.className = 'px-2.5 py-1 rounded-md font-semibold transition-all text-emerald-300/70 hover:text-white border border-transparent';
+        runEncrypt(false);
+      });
+
+      // أزرار وضع فك التشفير
+      const decStdBtn = document.getElementById('dec-mode-standard');
+      const decStrBtn = document.getElementById('dec-mode-straddling');
+
+      decStdBtn.addEventListener('click', () => {
+        decryptMode = 'standard';
+        decStdBtn.className = 'px-2.5 py-1 rounded-md font-semibold transition-all bg-emerald-600/30 text-tactical-accent border border-tactical-accent/40';
+        decStrBtn.className = 'px-2.5 py-1 rounded-md font-semibold transition-all text-emerald-300/70 hover:text-white border border-transparent';
+        runDecrypt(false);
+      });
+
+      decStrBtn.addEventListener('click', () => {
+        decryptMode = 'straddling';
+        decStrBtn.className = 'px-2.5 py-1 rounded-md font-semibold transition-all bg-emerald-600/30 text-tactical-accent border border-tactical-accent/40';
+        decStdBtn.className = 'px-2.5 py-1 rounded-md font-semibold transition-all text-emerald-300/70 hover:text-white border border-transparent';
+        runDecrypt(false);
+      });
+
+      // تفاعل فوري أثناء الكتابة
+      document.getElementById('plain-input').addEventListener('input', () => runEncrypt(false));
+      document.getElementById('cipher-input').addEventListener('input', () => runDecrypt(false));
+
+      // أزرار التنفيذ وتسجيل العملية
+      document.getElementById('btn-encrypt-run').addEventListener('click', () => runEncrypt(true));
+      document.getElementById('btn-decrypt-run').addEventListener('click', () => runDecrypt(true));
+    });
+  </script>
+</body>
+</html>
