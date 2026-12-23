@@ -8,7 +8,7 @@
 https://aaa012-code.github.io/CYBER-_LAB-/one%20.html
 
 
-# شيفرة Stradling 
+#  cod Stradling 
 
 مصفوفه 9×9 يدعم اللغه الأنجليزية فقط قابل للتحميل يعمل بدون أتصال بالانترنت 
 
