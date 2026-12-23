@@ -7,3 +7,10 @@
 
 https://aaa012-code.github.io/CYBER-_LAB-/one%20.html
 
+
+# مختبر تشفير سترادلينج
+
+مصفوفه 9×9 يدعم اللغه الأنجليزية فقط قابل للتحميل يعمل بدون أتصال بالانترنت 
+
+https://aaa012-code.github.io/CYBER-_LAB-/SDG.html
+
