@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07110f">
+<title>CRYPTOS — ملف التشفير والاتصالات الآمنة</title>
+<style>
+:root{
+ --bg:#060b0a;--panel:#0b1512;--panel2:#0e1d18;--line:#1b3b30;
+ --green:#7dffb2;--green2:#31c77a;--muted:#8ca99a;--text:#e1f2e8;
+ --amber:#e5c477;--red:#ff7777;--cyan:#83d9e8;--shadow:0 18px 55px #0008;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+ radial-gradient(ellipse at 15% 0%,#10312655,transparent 34%),
+ radial-gradient(ellipse at 90% 25%,#12352a33,transparent 30%),var(--bg);
+ color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;
+ background-image:linear-gradient(#244b3b 1px,transparent 1px),linear-gradient(90deg,#244b3b 1px,transparent 1px);
+ background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+a{color:var(--green);text-decoration:none}
+button,input{font:inherit}
+.shell{max-width:1180px;margin:auto;padding:22px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+ border:1px solid var(--line);background:#08110fe8;padding:12px 16px;border-radius:14px;
+ position:sticky;top:10px;z-index:10;backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:bold;letter-spacing:2px;color:var(--green)}
+.brand-mark{width:34px;height:34px;border:1px solid var(--green);display:grid;place-items:center;
+ border-radius:9px;box-shadow:0 0 18px #31c77a44}
+.status{font-size:12px;color:var(--green);border:1px solid #24563f;padding:4px 10px;border-radius:99px}
+.hero{padding:72px 20px 45px;text-align:center}
+.eyebrow{color:var(--green);letter-spacing:3px;font-size:12px}
+h1{font-size:clamp(30px,6vw,58px);line-height:1.3;margin:12px 0;color:#effff5}
+h1 span{color:var(--green);text-shadow:0 0 25px #31c77a55}
+.hero p{max-width:760px;margin:15px auto;color:var(--muted);font-size:16px}
+.metrics{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:25px}
+.metric{border:1px solid var(--line);background:#0a1712;padding:8px 14px;border-radius:9px;color:#b7d4c2;font-size:13px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+.sidebar{position:sticky;top:82px;border:1px solid var(--line);border-radius:15px;background:#09130ff2;padding:17px}
+.sidebar h3{font-size:13px;color:var(--green);margin:0 0 10px;letter-spacing:1px}
+.nav a{display:block;padding:7px 9px;color:#a9c2b3;font-size:13px;border-radius:7px}
+.nav a:hover{background:#12271d;color:var(--green)}
+.search{width:100%;background:#050c09;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:8px;outline:none;margin:8px 0 13px}
+.search:focus{border-color:var(--green)}
+.progress-wrap{margin:15px 0;padding-top:13px;border-top:1px solid var(--line)}
+.progress-line{height:6px;background:#1a3026;border-radius:9px;overflow:hidden}
+.progress-line span{display:block;height:100%;width:0;background:var(--green);transition:.3s}
+.progress-text{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:6px}
+.content{min-width:0}
+.notice{border:1px solid #66552b;background:#201b0d;padding:14px 16px;border-radius:12px;color:#e7d7a9;margin-bottom:18px}
+.section{border:1px solid var(--line);background:linear-gradient(145deg,#0b1712,#08110e);border-radius:16px;
+ padding:22px;margin-bottom:18px;box-shadow:0 10px 30px #0003;scroll-margin-top:90px}
+.section h2{margin:0 0 12px;font-size:22px;color:var(--green)}
+.section h3{font-size:17px;color:#d5f5e2;margin:22px 0 7px}
+.section p,.section li{color:#c2d7ca}
+.section ul,.section ol{padding-right:22px}
+.kicker{font-size:11px;color:var(--amber);letter-spacing:1px}
+.tag{display:inline-block;border:1px solid #27543d;color:var(--green);padding:2px 9px;border-radius:99px;font-size:11px;margin:2px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{border:1px solid #1b3b30;background:#0a1712;border-radius:11px;padding:13px}
+.card strong{color:#e8fff0}
+code,pre{font-family:Consolas,monospace;direction:ltr;text-align:left}
+pre{background:#030806;border:1px solid #1b3b30;color:#9fffc0;padding:14px;border-radius:9px;overflow:auto;white-space:pre-wrap}
+.inline{background:#10251a;color:var(--green);padding:2px 6px;border-radius:5px;direction:ltr;display:inline-block}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid #234333;padding:9px;text-align:right}
+th{background:#10251a;color:var(--green)}
+td{color:#c6d9cd}
+details{border:1px solid #1b3b30;background:#09140f;border-radius:10px;margin:10px 0}
+summary{cursor:pointer;padding:11px 14px;color:var(--green);font-weight:bold}
+details .inside{padding:0 15px 14px}
+.formula{direction:ltr;text-align:center;color:var(--amber);font-family:Consolas,monospace;
+ background:#17170f;border:1px solid #514727;padding:12px;border-radius:9px;margin:12px 0}
+.diagram{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+ background:#08120e;border:1px dashed #2c5a43;padding:15px;border-radius:12px;margin:14px 0}
+.node{background:#10251a;border:1px solid #2b6847;color:#d9ffe5;border-radius:8px;padding:10px 13px;text-align:center}
+.arrow{color:var(--green);font-size:20px}
+.footer{text-align:center;color:#6e8d7b;padding:30px 10px;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid #2a6848;background:#10251a;color:var(--green);padding:8px 12px;border-radius:8px;cursor:pointer}
+.btn:hover{background:#173b29}
+.small{font-size:12px;color:var(--muted)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static}.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:45px}}
+@media(max-width:560px){.shell{padding:12px}.topbar{position:static}.section{padding:16px}.grid2{grid-template-columns:1fr}.nav{grid-template-columns:1fr 1fr}table{font-size:12px}th,td{padding:7px}}
+@media print{body{background:#fff;color:#111}.topbar,.sidebar,.actions{display:none}.layout{display:block}.section{break-inside:avoid;background:#fff;color:#111;box-shadow:none;border-color:#aaa}.section p,.section li,.section td{color:#222}h1,h2,h3{color:#111}.hero{padding:20px}.shell{max-width:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+ <div class="brand"><div class="brand-mark">⌘</div><span>CRYPTOS / ARCHIVE</span></div>
+ <div class="status">● SYSTEM ONLINE · EDUCATIONAL FILE</div>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">SECURE KNOWLEDGE DIVISION · TRAINING DOCUMENT</div>
+ <h1>علم التشفير<br><span>والاتصالات الآمنة</span></h1>
+ <p>مرجع تعليمي عربي منظم لفهم التشفير، فك التشفير، إدارة المفاتيح، حماية الملفات، وبروتوكولات الاتصال الآمن — من المبادئ إلى التطبيقات.</p>
+ <div class="metrics">
+  <div class="metric">18 وحدة أساسية</div><div class="metric">6 مستويات</div><div class="metric">مختبرات Termux</div><div class="metric">مفاهيم متقدمة</div>
+ </div>
+</section>
+
+<div class="layout">
+<aside class="sidebar">
+ <h3>دليل الملفات / INDEX</h3>
+ <input id="search" class="search" placeholder="ابحث في المنهج..." aria-label="ابحث في المنهج">
+ <div class="nav">
+  <a href="#intro">01 · المقدمة</a><a href="#u1">الوحدة 01</a><a href="#u2">الوحدة 02</a>
+  <a href="#u3">الوحدة 03</a><a href="#u4">الوحدة 04</a><a href="#u5">الوحدة 05</a>
+  <a href="#u6">الوحدة 06</a><a href="#u7">الوحدة 07</a><a href="#u8">الوحدة 08</a>
+  <a href="#u9">الوحدة 09</a><a href="#u10">الوحدة 10</a><a href="#u11">الوحدة 11</a>
+  <a href="#u12">الوحدة 12</a><a href="#u13">الوحدة 13</a><a href="#u14">الوحدة 14</a>
+  <a href="#u15">الوحدة 15</a><a href="#u16">الوحدة 16</a><a href="#u17">الوحدة 17</a>
+  <a href="#u18">الوحدة 18</a><a href="#advanced">موضوعات إضافية</a><a href="#glossary">القاموس</a>
+  <a href="#references">المراجع</a>
+ </div>
+ <div class="progress-wrap">
+  <div class="progress-text"><span>تقدم القراءة</span><span id="progressValue">0%</span></div>
+  <div class="progress-line"><span id="progressBar"></span></div>
+  <div class="small">يُحسب التقدم وفق موضع التصفح الحالي.</div>
+ </div>
+ <div class="actions"><button class="btn" onclick="window.print()">طباعة / PDF</button><button class="btn" onclick="document.getElementById('search').value='';filterSections()">مسح البحث</button></div>
+</aside>
+
+<main class="content">
+<div class="notice"><strong>تنبيه تعليمي:</strong> هذا الملف مادة تعليمية. استخدم التطبيقات العملية على ملفاتك وأجهزتك أو في بيئات لديك تصريح باختبارها. لا تستخدم الأمثلة لتجاوز حماية الآخرين أو اعتراض اتصالاتهم.</div>
+
+<section class="section" id="intro" data-search="مقدمة أهداف التشفير السرية سلامة البيانات المصادقة">
+ <div class="kicker">MISSION BRIEF / OVERVIEW</div>
+ <h2>مقدمة المنهج وأهدافه</h2>
+ <p>التشفير هو مجموعة من الأساليب الرياضية والحاسوبية التي تحمي المعلومات. لا يقتصر دوره على إخفاء الرسائل؛ بل يشمل التحقق من سلامة البيانات، إثبات هوية الأطراف، ودعم الثقة في الاتصالات الرقمية.</p>
+ <div class="grid2">
+  <div class="card"><strong>السرية Confidentiality</strong><br>منع غير المصرح لهم من قراءة المعلومات.</div>
+  <div class="card"><strong>سلامة البيانات Integrity</strong><br>اكتشاف التعديل غير المصرح به.</div>
+  <div class="card"><strong>المصادقة Authentication</strong><br>التحقق من هوية الطرف أو مصدر البيانات.</div>
+  <div class="card"><strong>عدم الإنكار Non-repudiation</strong><br>توفير دليل تشفيري على توقيع مرتبط بمفتاح، مع عدم اعتباره وحده إثباتاً قانونياً لهوية الشخص.</div>
+ </div>
+ <h3>خريطة المستويات</h3>
+ <ol><li>الأساسيات والرياضيات والشفرات الكلاسيكية.</li><li>الخوارزميات الحديثة: التشفير المتماثل وغير المتماثل والتجزئة.</li><li>التطبيقات: الملفات والمفاتيح والأدوات.</li><li>الاتصالات: الشبكات وTLS وSSH وتبادل المفاتيح.</li><li>التوقيعات والشهادات والتشفير من طرف إلى طرف.</li><li>تحليل الشفرات والتهديدات والمشروع النهائي.</li></ol>
+</section>
+
+<section class="section" id="u1" data-search="الوحدة الأولى مدخل علم التشفير plaintext ciphertext encryption decryption key">
+ <div class="kicker">LEVEL 01 · FOUNDATIONS</div><h2>الوحدة الأولى: مدخل إلى علم التشفير</h2>
+ <h3>1. ما هو علم التشفير؟</h3>
+ <p>هو مجال يجمع الرياضيات وعلوم الحاسوب لحماية البيانات. يحول التشفير البيانات المقروءة إلى صيغة غير مفهومة دون المفتاح المناسب، ثم تسمح عملية فك التشفير باستعادتها.</p>
+ <div class="diagram"><div class="node">Plaintext<br><span class="small">النص الأصلي</span></div><span class="arrow">←</span><div class="node">Encryption + Key<br><span class="small">الخوارزمية والمفتاح</span></div><span class="arrow">←</span><div class="node">Ciphertext<br><span class="small">النص المشفر</span></div></div>
+ <h3>2. المصطلحات الأساسية</h3>
+ <table><tr><th>المصطلح</th><th>المعنى</th></tr><tr><td>Plaintext</td><td>البيانات الأصلية قبل التشفير</td></tr><tr><td>Ciphertext</td><td>البيانات الناتجة عن التشفير</td></tr><tr><td>Encryption</td><td>عملية التشفير</td></tr><tr><td>Decryption</td><td>فك التشفير واستعادة البيانات</td></tr><tr><td>Key</td><td>قيمة سرية أو عامة/خاصة بحسب النظام تتحكم بالعملية</td></tr><tr><td>Cipher</td><td>الخوارزمية التشفيرية</td></tr><tr><td>Cryptanalysis</td><td>تحليل الأنظمة والشفرات ودراسة نقاط ضعفها</td></tr></table>
+ <h3>3. النموذج الرياضي</h3><div class="formula">C = E(K, P) &nbsp;&nbsp; | &nbsp;&nbsp; P = D(K, C)</div>
+ <p>يرمز P إلى النص الأصلي، وC إلى النص المشفر، وK إلى المفتاح، وE إلى خوارزمية التشفير، وD إلى خوارزمية فك التشفير.</p>
+ <h3>4. التشفير والترميز والتجزئة</h3>
+ <table><tr><th>النوع</th><th>الهدف</th><th>العكس</th></tr><tr><td>Encryption</td><td>السرية</td><td>نعم، بالمفتاح الصحيح</td></tr><tr><td>Encoding</td><td>تغيير تمثيل البيانات</td><td>نعم، دون سر</td></tr><tr><td>Hashing</td><td>بصمة ثابتة الطول</td><td>ليس عملية عكسية عملية</td></tr></table>
+ <p>Base64 ترميز، وAES تشفير، وSHA-256 تجزئة. لا يعني ظهور نص غير مفهوم أنه مشفر بالضرورة.</p>
+ <h3>5. مثال Caesar</h3><p>عند إزاحة الحروف الإنجليزية ثلاث خانات، تتحول HELLO إلى KHOOR. هذه شفرة تاريخية للتعلم وليست آمنة للاستخدام الحقيقي.</p>
+ <h3>تطبيق Termux</h3><pre>pkg update && pkg upgrade
+pkg install openssl
+openssl version</pre>
+ <p><strong>هدف الإتقان:</strong> التمييز بين المفاهيم الثلاثة وفهم دور المفتاح والخوارزمية.</p>
+</section>
+
+<section class="section" id="u2" data-search="الوحدة الثانية الرياضيات modulo الأعداد الأولية الأسس العشوائية">
+ <div class="kicker">LEVEL 01 · MATHEMATICS</div><h2>الوحدة الثانية: المبادئ الرياضية للتشفير</h2>
+ <h3>1. الأعداد الأولية Prime Numbers</h3>
+ <p>عدد صحيح أكبر من 1 لا يقبل القسمة دون باقٍ إلا على 1 وعلى نفسه. أمثلة: 2، 3، 5، 7، 11، 13، 17. تدخل الأعداد الأولية في بناء أنظمة مثل RSA.</p>
+ <h3>2. الحساب بترديد عدد Modulo</h3>
+ <p>يعني حساب باقي القسمة. مثلاً:</p><div class="formula">17 mod 5 = 2</div>
+ <table><tr><th>العملية</th><th>الناتج</th></tr><tr><td>10 mod 3</td><td>1</td></tr><tr><td>15 mod 4</td><td>3</td></tr><tr><td>20 mod 6</td><td>2</td></tr><tr><td>25 mod 5</td><td>0</td></tr></table>
+ <h3>3. الحساب الدوري</h3><p>الساعة مثال مناسب: إذا كانت الساعة 10 وأضفنا 5 ساعات، نصل إلى 3.</p><div class="formula">(10 + 5) mod 12 = 3</div>
+ <h3>4. الأسس مع Modulo</h3><div class="formula">2⁵ mod 7 = 4</div><p>لأن 2⁵ = 32 وباقي قسمة 32 على 7 هو 4. تظهر هذه العمليات في خوارزميات تبادل المفاتيح وRSA.</p>
+ <h3>5. العشوائية التشفيرية</h3><p>المفاتيح تحتاج إلى مولد أرقام عشوائية آمن تشفيرياً (CSPRNG). الأرقام المتسلسلة أو الوقت الحالي ليست مصدراً مناسباً لإنشاء مفاتيح سرية.</p>
+ <pre>python -c "print(17 % 5); print((10 + 5) % 12); print(pow(2, 5, 7))"</pre>
+ <p><strong>هدف الإتقان:</strong> فهم الأعداد الأولية وModulo والأسس والفرق بين العشوائية العادية والعشوائية التشفيرية.</p>
+</section>
+
+<section class="section" id="u3" data-search="الوحدة الثالثة التشفير الكلاسيكي Caesar substitution Vigenere transposition">
+ <div class="kicker">LEVEL 01 · CLASSICAL CIPHERS</div><h2>الوحدة الثالثة: التشفير الكلاسيكي</h2>
+ <h3>1. Caesar Cipher</h3><p>تُزاح الحروف بعدد ثابت. إذا كانت الإزاحة 3: A تصبح D وB تصبح E وC تصبح F. معادلة التشفير:</p>
+ <div class="formula">E(x) = (x + k) mod 26</div><p>وفك التشفير:</p><div class="formula">D(x) = (x − k) mod 26</div>
+ <h3>2. Substitution Cipher</h3><p>يُستبدل كل حرف بحرف آخر وفق جدول ثابت. تبقى أنماط اللغة وتكراراتها، مما يجعل تحليلها الإحصائي ممكناً.</p>
+ <h3>3. Vigenère Cipher</h3><p>تستخدم كلمة مفتاحية لتحديد مقدار الإزاحة لكل حرف، بدلاً من إزاحة واحدة ثابتة. كانت أقوى من قيصر تاريخياً، لكنها ليست آمنة بمعايير اليوم.</p>
+ <h3>4. Transposition Cipher</h3><p>تغيّر ترتيب الحروف دون تغيير الحروف ذاتها. لذلك تختلف عن الاستبدال الذي يغيّر الرموز نفسها.</p>
+ <h3>5. لماذا ضعفت؟</h3><ul><li>فضاء مفاتيح محدود.</li><li>أنماط لغوية قابلة للتحليل.</li><li>ضعف العشوائية.</li><li>عدم تصميمها لمقاومة الحوسبة الحديثة.</li></ul>
+ <div class="card"><strong>تمرين:</strong> شفّر كلمة SECURITY بإزاحة قيصر مقدارها 3، ثم استعد النص الأصلي. استخدمه كتدريب على المفهوم فقط.</div>
+</section>
+
+<section class="section" id="u4" data-search="الوحدة الرابعة symmetric AES ChaCha20 التشفير المتماثل GCM CBC CTR">
+ <div class="kicker">LEVEL 02 · MODERN CRYPTOGRAPHY</div><h2>الوحدة الرابعة: التشفير المتماثل</h2>
+ <h3>1. الفكرة</h3><p>يستخدم التشفير المتماثل مفتاحاً سرياً مشتركاً للتشفير وفك التشفير. يجب على الطرفين الحصول على المفتاح وحمايته.</p>
+ <div class="diagram"><div class="node">المرسل<br>بيانات أصلية</div><span class="arrow">→</span><div class="node">مفتاح سري مشترك<br>تشفير</div><span class="arrow">→</span><div class="node">بيانات مشفرة</div><span class="arrow">→</span><div class="node">المستقبل<br>فك التشفير</div></div>
+ <h3>2. AES</h3><p>معيار تشفير متماثل واسع الاستخدام، بأحجام مفاتيح 128 و192 و256 بت. قوة النظام تعتمد أيضاً على وضع التشغيل وإدارة المفاتيح والتنفيذ الصحيح.</p>
+ <h3>3. أوضاع التشغيل</h3><table><tr><th>الوضع</th><th>ملاحظة</th></tr><tr><td>ECB</td><td>يكشف الأنماط، ولا يُنصح به لحماية البيانات.</td></tr><tr><td>CBC</td><td>يحتاج IV صحيحاً ولا يوفر سلامة البيانات وحده.</td></tr><tr><td>CTR</td><td>يجعل التشفير الكتلي شبيهاً بتشفير التدفق.</td></tr><tr><td>GCM</td><td>يوفر تشفيراً موثقاً وسلامة للبيانات.</td></tr></table>
+ <h3>4. AEAD وNonce</h3><p>AES-GCM مثال على AEAD: تشفير موثق يجمع السرية والتحقق من سلامة البيانات. يجب عدم إعادة استخدام Nonce مع المفتاح نفسه في GCM؛ فإعادة الاستخدام قد تسبب انهياراً أمنياً خطيراً.</p>
+ <h3>5. ChaCha20-Poly1305</h3><p>تركيب حديث يجمع تشفير التدفق ChaCha20 مع مصادقة Poly1305. يستخدم في بروتوكولات حديثة، ويعد خياراً مناسباً في بيئات كثيرة.</p>
+ <p><strong>هدف الإتقان:</strong> فهم المفتاح المشترك، وسبب تفضيل أوضاع AEAD في التطبيقات الجديدة.</p>
+</section>
+
+<section class="section" id="u5" data-search="الوحدة الخامسة asymmetric RSA ECC public private key">
+ <div class="kicker">LEVEL 02 · PUBLIC KEY CRYPTOGRAPHY</div><h2>الوحدة الخامسة: التشفير غير المتماثل</h2>
+ <h3>1. المفتاح العام والخاص</h3><p>يتكون النظام من زوج مترابط: مفتاح عام يمكن مشاركته، ومفتاح خاص يجب حمايته. في التشفير التقليدي بالمفتاح العام، يشفر المرسل بمفتاح المستقبل العام، ويفك المستقبل بالمفتاح الخاص المقابل.</p>
+ <div class="diagram"><div class="node">المستقبل ينشئ<br>Public + Private</div><span class="arrow">→</span><div class="node">ينشر المفتاح العام</div><span class="arrow">→</span><div class="node">المرسل يشفر</div><span class="arrow">→</span><div class="node">المستقبل يفك<br>بالمفتاح الخاص</div></div>
+ <h3>2. RSA</h3><p>نظام يعتمد على خصائص رياضية للأعداد الأولية وصعوبة تحليل حاصل ضرب أعداد كبيرة إلى عوامله. في الاستخدام الحديث، يُستخدم RSA-OAEP للتشفير وRSA-PSS للتوقيع. يجب استخدام مكتبات موثوقة وإعدادات معيارية.</p>
+ <h3>3. ECC</h3><p>التشفير بالمنحنيات الإهليلجية يعتمد على بنى رياضية فوق حقول منتهية، ويتيح مستويات أمان قوية بمفاتيح أصغر من بعض أنظمة RSA.</p>
+ <h3>4. المقارنة</h3><table><tr><th>المعيار</th><th>متماثل</th><th>غير متماثل</th></tr><tr><td>المفاتيح</td><td>مفتاح مشترك</td><td>زوج عام/خاص</td></tr><tr><td>السرعة</td><td>أسرع عادةً</td><td>أبطأ عادةً</td></tr><tr><td>الاستخدام</td><td>تشفير كميات كبيرة</td><td>تبادل مفاتيح وتوقيعات وبعض التشفير</td></tr></table>
+ <p><strong>هدف الإتقان:</strong> شرح دور المفتاح العام والخاص والتمييز بين RSA وECC.</p>
+</section>
+
+<section class="section" id="u6" data-search="الوحدة السادسة hash SHA256 SHA512 SHA3 MD5 HMAC">
+ <div class="kicker">LEVEL 02 · HASH FUNCTIONS</div><h2>الوحدة السادسة: دوال التجزئة</h2>
+ <h3>1. ما هي Hash Function؟</h3><p>تستقبل بيانات بطول متغير وتنتج بصمة بطول محدد. لا تُصمم لاستعادة المدخل من البصمة، بل للمقارنة والتحقق وبعض الاستخدامات الأمنية.</p>
+ <div class="diagram"><div class="node">بيانات بأي طول</div><span class="arrow">→</span><div class="node">SHA-256</div><span class="arrow">→</span><div class="node">بصمة 256 بت</div></div>
+ <h3>2. خصائص مهمة</h3><ul><li>مقاومة استنتاج المدخل من المخرج.</li><li>مقاومة إيجاد مدخلين لهما البصمة نفسها.</li><li>تأثير الانهيار: تغيير صغير في المدخل يغيّر البصمة بصورة كبيرة.</li></ul>
+ <h3>3. خوارزميات معروفة</h3><table><tr><th>الخوارزمية</th><th>التقييم العام</th></tr><tr><td>MD5</td><td>غير آمنة لمقاومة التصادم.</td></tr><tr><td>SHA-1</td><td>قديمة وضعيفة لمقاومة التصادم.</td></tr><tr><td>SHA-256</td><td>مستخدمة على نطاق واسع.</td></tr><tr><td>SHA-512</td><td>من عائلة SHA-2.</td></tr><tr><td>SHA-3</td><td>معيار مستقل التصميم.</td></tr></table>
+ <h3>4. HMAC</h3><p>آلية تحقق من سلامة الرسالة باستخدام مفتاح سري ودالة تجزئة. تختلف عن Hash عادي لأنها تتطلب معرفة المفتاح لإنشاء رمز تحقق صحيح.</p>
+ <h3>5. تجربة Termux</h3><pre>echo "Hello World" > message.txt
+openssl dgst -sha256 message.txt
+echo "Hello World!" > message.txt
+openssl dgst -sha256 message.txt</pre>
+ <p>ستتغير البصمة بعد تعديل النص. أما كلمات المرور فلا ينبغي تخزينها باستخدام SHA-256 سريع وحده؛ بل تستخدم خوارزميات مخصصة مثل Argon2id أو bcrypt أو scrypt أو PBKDF2.</p>
+</section>
+
+<section class="section" id="u7" data-search="الوحدة السابعة تشفير الملفات فك التشفير File Encryption AES GCM PBKDF2">
+ <div class="kicker">LEVEL 03 · PRACTICAL LAB</div><h2>الوحدة السابعة: تشفير الملفات وفك تشفيرها</h2>
+ <h3>1. أنواع الملفات</h3><p>يمكن تشفير المستندات والصور وملفات PDF والأرشيفات وقواعد البيانات والنسخ الاحتياطية. التشفير يحمي المحتوى، لكنه لا يخفي بالضرورة اسم الملف أو حجمه أو بياناته الوصفية.</p>
+ <h3>2. مكونات تنسيق ملف مشفر</h3><table><tr><th>العنصر</th><th>وظيفته</th></tr><tr><td>Salt</td><td>قيمة عشوائية تدخل في اشتقاق المفتاح من كلمة المرور.</td></tr><tr><td>Nonce</td><td>قيمة فريدة/مناسبة وفق متطلبات الخوارزمية.</td></tr><tr><td>Ciphertext</td><td>البيانات المشفرة.</td></tr><tr><td>Authentication Tag</td><td>التحقق من سلامة البيانات في AEAD.</td></tr><tr><td>KDF Parameters</td><td>إعدادات اشتقاق المفتاح.</td></tr></table>
+ <h3>3. كلمة المرور ليست بالضرورة مفتاح AES</h3><p>عادةً تمر كلمة المرور عبر KDF لإنتاج مفتاح مناسب. يجب اختيار خوارزمية ومعلمات موثوقة، وعدم اختراع تنسيق تشفير خاص للاستخدام الحقيقي.</p>
+ <h3>4. تجربة تعليمية باستخدام OpenSSL</h3><p>المثال التالي يستخدم AES-256-CBC مع PBKDF2 لأغراض التعرف على الأداة. CBC لا يوفر توثيقاً لسلامة البيانات بمفرده؛ للتطبيقات الجديدة يفضّل AEAD مثل AES-GCM عبر مكتبة موثوقة.</p>
+ <pre>echo "My secret document" > secret.txt
+openssl enc -aes-256-cbc -salt -pbkdf2 -iter 200000 -in secret.txt -out secret.enc
+
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in secret.enc -out recovered.txt</pre>
+ <h3>5. أخطاء شائعة</h3><ul><li>فقدان كلمة المرور أو المفتاح.</li><li>اختيار كلمة مرور ضعيفة.</li><li>حذف الأصل قبل اختبار الاستعادة.</li><li>الخلط بين نجاح فك التشفير والتحقق من سلامة الملف.</li></ul>
+</section>
+
+<section class="section" id="u8" data-search="الوحدة الثامنة إدارة المفاتيح Key Management Generation Storage Rotation Revocation">
+ <div class="kicker">LEVEL 03 · KEY MANAGEMENT</div><h2>الوحدة الثامنة: إدارة المفاتيح</h2>
+ <p>قد تكون الخوارزمية قوية، لكن تسرب المفتاح يعرّض البيانات للخطر. لذلك تشمل الحماية دورة حياة المفتاح كاملة.</p>
+ <h3>1. إنشاء المفاتيح</h3><p>يجب استخدام مولد عشوائي آمن تشفيرياً. تجنب الأسماء والتواريخ والأرقام المتسلسلة والقيم المتوقعة.</p>
+ <h3>2. دورة حياة المفتاح</h3>
+ <ol><li>Generation — الإنشاء.</li><li>Storage — التخزين الآمن.</li><li>Distribution — التوزيع المصرح به.</li><li>Usage — الاستخدام.</li><li>Rotation — التدوير والتغيير.</li><li>Revocation — الإلغاء عند فقدان الثقة.</li><li>Destruction — الإتلاف عند انتهاء الحاجة.</li></ol>
+ <h3>3. اشتقاق المفاتيح KDF</h3><p>تُستخدم PBKDF2 وscrypt وArgon2 لتحويل كلمات المرور إلى مفاتيح أو للتحقق الآمن من كلمات المرور. Argon2id خيار حديث شائع، وتُضبط معلماته بحسب البيئة.</p>
+ <h3>4. النسخ الاحتياطي</h3><p>فقدان مفتاح ملف مشفر قد يعني فقدان البيانات نهائياً. احتفظ بنسخ احتياطية محمية، واختبر الاستعادة، وافصل النسخ عن الجهاز الأساسي.</p>
+</section>
+
+<section class="section" id="u9" data-search="الوحدة التاسعة أدوات التشفير OpenSSL GPG Age Python cryptography">
+ <div class="kicker">LEVEL 03 · TOOLKIT</div><h2>الوحدة التاسعة: أدوات التشفير</h2>
+ <div class="grid2">
+  <div class="card"><strong>OpenSSL</strong><p>أداة ومكتبة للتشفير، والتجزئة، والمفاتيح، والشهادات، وفحص TLS.</p><pre>openssl version
+openssl dgst -sha256 file.txt</pre></div>
+  <div class="card"><strong>GPG / GnuPG</strong><p>إدارة مفاتيح OpenPGP، وتشفير الملفات، والتوقيعات والتحقق منها.</p></div>
+  <div class="card"><strong>Age</strong><p>أداة بسيطة نسبياً لتشفير الملفات بالمفاتيح أو بكلمة مرور وفق آلياتها.</p></div>
+  <div class="card"><strong>Python Cryptography</strong><p>مكتبة برمجية توفر واجهات لخوارزميات مثل AES-GCM وHMAC وRSA وECC.</p></div>
+ </div>
+ <h3>اختيار الأداة</h3><table><tr><th>المهمة</th><th>أداة مناسبة</th></tr><tr><td>حساب بصمة</td><td>OpenSSL</td></tr><tr><td>تشفير ملفات بالمفاتيح العامة</td><td>GPG أو Age</td></tr><tr><td>فحص الشهادات</td><td>OpenSSL</td></tr><tr><td>بناء تطبيق برمجي</td><td>Python Cryptography</td></tr></table>
+ <p>تعلّم قراءة التوثيق الرسمي، ولا تنسخ أوامر لا تفهم أثرها على ملفاتك.</p>
+</section>
+
+<section class="section" id="u10" data-search="الوحدة العاشرة الاتصالات الآمنة Secure Communications Client Server Data Transit">
+ <div class="kicker">LEVEL 04 · NETWORK COMMUNICATION</div><h2>الوحدة العاشرة: أساسيات الاتصالات الآمنة</h2>
+ <h3>1. كيف تنتقل البيانات؟</h3><p>عند فتح موقع، ينشئ المتصفح طلباً، ويحدد عنوان الخادم، ثم تمر البيانات عبر الشبكات حتى تصل إلى الخادم، الذي يعالج الطلب ويرسل استجابة.</p>
+ <h3>2. Client وServer</h3><p>العميل هو البرنامج الذي يطلب الخدمة، والخادم هو النظام الذي يقدمها. المتصفح عميل، والموقع يعمل عادةً على خادم.</p>
+ <h3>3. أين يدخل التشفير؟</h3><p>يحمي التشفير محتوى الاتصال أثناء انتقاله من الأطراف التي تستطيع مراقبة الشبكة، لكنه لا يحمي تلقائياً الجهازين من الاختراق أو المستخدم من الاحتيال.</p>
+ <table><tr><th>المفهوم</th><th>المعنى</th></tr><tr><td>Data at Rest</td><td>بيانات مخزنة على قرص أو وسيط.</td></tr><tr><td>Data in Transit</td><td>بيانات تنتقل عبر شبكة.</td></tr><tr><td>Data in Use</td><td>بيانات قيد المعالجة.</td></tr></table>
+ <p>القناة الآمنة تحتاج إلى السرية وسلامة البيانات، وغالباً إلى مصادقة الطرف المقابل.</p>
+</section>
+
+<section class="section" id="u11" data-search="الوحدة الحادية عشرة HTTPS TLS SSH SFTP VPN بروتوكولات">
+ <div class="kicker">LEVEL 04 · SECURE PROTOCOLS</div><h2>الوحدة الحادية عشرة: بروتوكولات الاتصالات المشفرة</h2>
+ <h3>1. HTTPS</h3><p>هو HTTP يعمل عبر اتصال محمي باستخدام TLS. ظهور HTTPS يعني أن الاتصال يستخدم قناة TLS، لكنه لا يضمن أن الموقع صادق أو خالٍ من الاحتيال.</p>
+ <h3>2. TLS</h3><p>Transport Layer Security بروتوكول يحمي اتصالات التطبيقات، ويوفر التشفير وسلامة البيانات ومصادقة الخادم، ويمكن أن يدعم مصادقة العميل. TLS 1.3 إصدار حديث شائع.</p>
+ <h3>3. SSH</h3><p>Secure Shell بروتوكول لإدارة الأجهزة والخوادم عن بعد عبر اتصال مشفر ومصادق عليه.</p><pre>ssh username@server</pre>
+ <p>ينبغي التحقق من بصمة مفتاح مضيف الخادم، وعدم قبول مفاتيح مجهولة بصورة عمياء.</p>
+ <h3>4. SFTP</h3><p>نقل الملفات وإدارتها عبر SSH، وليس هو FTP العادي مع إضافة تشفير شكلية.</p>
+ <h3>5. VPN</h3><p>ينشئ نفقاً شبكياً محمياً بين الجهاز ونقطة VPN. يحمي المسار بينهما، لكنه لا يجعل المستخدم مجهولاً تلقائياً ولا يمنع كل أشكال التتبع.</p>
+ <table><tr><th>البروتوكول</th><th>الاستخدام</th></tr><tr><td>HTTPS</td><td>تصفح المواقع</td></tr><tr><td>TLS</td><td>حماية اتصالات التطبيقات</td></tr><tr><td>SSH</td><td>إدارة الأجهزة عن بعد</td></tr><tr><td>SFTP</td><td>نقل الملفات عبر SSH</td></tr><tr><td>VPN</td><td>نفق شبكي محمي</td></tr></table>
+</section>
+
+<section class="section" id="u12" data-search="الوحدة الثانية عشرة Diffie Hellman ECDH Key Exchange Session Keys Forward Secrecy">
+ <div class="kicker">LEVEL 04 · KEY EXCHANGE</div><h2>الوحدة الثانية عشرة: تبادل المفاتيح</h2>
+ <h3>1. مشكلة توزيع المفتاح</h3><p>التشفير المتماثل سريع، لكنه يحتاج إلى مفتاح مشترك. كيف ينشئ طرفان سراً مشتركاً دون إرسال السر نفسه؟ هنا تظهر بروتوكولات تبادل المفاتيح.</p>
+ <h3>2. Diffie–Hellman</h3><p>يسمح لطرفين بالاتفاق على سر مشترك عبر تبادل قيم عامة مشتقة من قيم خاصة. يستطيع كل طرف حساب السر نفسه دون إرسال القيمة السرية مباشرة.</p>
+ <h3>3. ECDH</h3><p>نسخة تعتمد على المنحنيات الإهليلجية، وتوفر تبادل مفاتيح بأحجام مفاتيح أصغر مقارنة ببعض البدائل التقليدية.</p>
+ <h3>4. Session Keys</h3><p>مفاتيح مؤقتة أو خاصة بجلسة اتصال. تساعد على فصل جلسة عن أخرى وتقليل أثر انكشاف مفتاح ما، وفق تصميم البروتوكول.</p>
+ <h3>5. Perfect Forward Secrecy</h3><p>خاصية تهدف إلى منع انكشاف جلسات قديمة لمجرد تسرب مفتاح طويل الأمد لاحقاً، عندما تستخدم الجلسات مفاتيح مؤقتة مناسبة.</p>
+ <div class="notice">تنبيه مفاهيمي: تبادل المفاتيح وحده لا يثبت هوية الطرف الآخر. يجب ربطه بالمصادقة، وإلا قد يصبح الاتصال عرضة لهجوم الوسيط.</div>
+</section>
+
+<section class="section" id="u13" data-search="الوحدة الثالثة عشرة Digital Signatures RSA PSS ECDSA Ed25519 التوقيع الرقمي">
+ <div class="kicker">LEVEL 05 · DIGITAL SIGNATURES</div><h2>الوحدة الثالثة عشرة: التوقيعات الرقمية</h2>
+ <h3>1. التعريف</h3><p>آلية تشفيرية تسمح بإنشاء توقيع باستخدام مفتاح خاص والتحقق منه بالمفتاح العام المقابل. يرتبط التوقيع بالرسالة؛ فإذا تغيرت الرسالة يفشل التحقق عادةً.</p>
+ <h3>2. خطوات العمل</h3><ol><li>تُجهز الرسالة.</li><li>تستخدم خوارزمية التوقيع المفتاح الخاص لإنشاء التوقيع.</li><li>يستلم الطرف الآخر الرسالة والتوقيع.</li><li>يتحقق باستخدام المفتاح العام.</li><li>نجاح التحقق يثبت صحة التوقيع بالنسبة للرسالة والمفتاح المستخدم.</li></ol>
+ <h3>3. خوارزميات معروفة</h3><ul><li>RSA-PSS.</li><li>ECDSA.</li><li>Ed25519.</li></ul>
+ <h3>4. التشفير مقابل التوقيع</h3><p>التشفير يستهدف السرية، بينما التوقيع يستهدف إثبات صحة التوقيع وسلامة الرسالة. لا ينبغي الخلط بين العمليتين.</p>
+ <p><strong>مثال:</strong> يمكن لمطور توقيع تحديث برنامج، ثم يتحقق المستخدم من التوقيع قبل الوثوق بالملف.</p>
+</section>
+
+<section class="section" id="u14" data-search="الوحدة الرابعة عشرة Digital Certificates Certificate Authority PKI Chain of Trust">
+ <div class="kicker">LEVEL 05 · CERTIFICATES & TRUST</div><h2>الوحدة الرابعة عشرة: الشهادات الرقمية وPKI</h2>
+ <h3>1. الشهادة الرقمية</h3><p>وثيقة إلكترونية تربط هوية أو نطاقاً بمفتاح عام، وتحتوي عادةً على معلومات المصدر والصلاحية والاستخدام والتوقيع.</p>
+ <h3>2. Certificate Authority</h3><p>جهة تصديق تصدر الشهادات أو توقعها وفق سياسات ومعايير محددة.</p>
+ <h3>3. PKI</h3><p>البنية التحتية للمفاتيح العامة: منظومة لإدارة الشهادات والمفاتيح وسلاسل الثقة والإلغاء.</p>
+ <div class="diagram"><div class="node">Root CA</div><span class="arrow">↓</span><div class="node">Intermediate CA</div><span class="arrow">↓</span><div class="node">Server Certificate</div></div>
+ <h3>4. ماذا يتحقق المتصفح؟</h3><ul><li>تطابق اسم النطاق.</li><li>صلاحية الشهادة زمنياً.</li><li>صحة التوقيعات في سلسلة الثقة.</li><li>وجود جهة إصدار موثوقة.</li><li>الاستخدامات المناسبة للشهادة وحالة إلغائها بحسب آلية التحقق.</li></ul>
+ <h3>5. تجربة فحص شهادة</h3><pre>openssl s_client -connect example.com:443 -servername example.com</pre>
+ <p>يعرض معلومات الاتصال وبيانات الشهادة التي يقدمها الخادم. لا تتجاوز تحذيرات الشهادات دون فهم سببها.</p>
+</section>
+
+<section class="section" id="u15" data-search="الوحدة الخامسة عشرة End to End Encryption Signal Protocol Metadata">
+ <div class="kicker">LEVEL 05 · PRIVATE MESSAGING</div><h2>الوحدة الخامسة عشرة: التشفير من طرف إلى طرف</h2>
+ <h3>1. التعريف</h3><p>في التشفير من طرف إلى طرف، يكون محتوى الرسالة قابلاً للقراءة لدى الأطراف المقصودة فقط وفق تصميم النظام وإدارة مفاتيحه. يفترض ألا يستطيع مزود الخدمة قراءة المحتوى أثناء نقله.</p>
+ <div class="diagram"><div class="node">جهاز المرسل<br>تشفير</div><span class="arrow">→</span><div class="node">الخادم<br>محتوى مشفر</div><span class="arrow">→</span><div class="node">جهاز المستقبل<br>فك التشفير</div></div>
+ <h3>2. Signal Protocol</h3><p>بروتوكول معروف للمراسلة الآمنة، يتضمن تبادل المفاتيح، ومفاتيح الجلسات، والمصادقة، وتجديد المفاتيح، وحماية الرسائل.</p>
+ <h3>3. Metadata</h3><p>بيانات تصف الاتصال لا محتواه، مثل أوقات الاتصال ومعلومات التوجيه والأجهزة، بحسب الخدمة. تشفير الرسائل لا يخفي كل البيانات الوصفية تلقائياً.</p>
+ <h3>4. حدود E2EE</h3><ul><li>اختراق جهاز أحد الطرفين.</li><li>نسخ احتياطية غير محمية.</li><li>كشف الرسائل في الإشعارات.</li><li>ضعف حماية الحساب.</li><li>خداع المستخدم للكشف عن أسراره.</li></ul>
+</section>
+
+<section class="section" id="u16" data-search="الوحدة السادسة عشرة Cryptanalysis Frequency Analysis Brute Force Side Channel">
+ <div class="kicker">LEVEL 06 · CRYPTANALYSIS</div><h2>الوحدة السادسة عشرة: تحليل الشفرات</h2>
+ <h3>1. ما هو تحليل الشفرات؟</h3><p>مجال يدرس الأنظمة التشفيرية ونقاط ضعفها، ويختبر مدى قدرتها على مقاومة محاولات التحليل. يمكن تعلمه باستخدام أمثلة تاريخية وبيئات اختبار مصطنعة.</p>
+ <h3>2. Frequency Analysis</h3><p>تحليل تكرار الحروف والأنماط. في الإنجليزية يظهر الحرف E كثيراً نسبياً، وقد تكشف هذه الملاحظة شفرات الاستبدال البسيطة.</p>
+ <h3>3. Brute Force</h3><p>تجربة احتمالات متعددة. تنجح تعليمياً مع شفرات صغيرة وضعيفة، لكنها غير عملية ضد خوارزميات حديثة ذات مفاتيح قوية عند تطبيقها بصورة سليمة.</p>
+ <h3>4. أخطاء تنفيذية</h3><ul><li>مفاتيح ضعيفة أو متوقعة.</li><li>عشوائية غير آمنة.</li><li>إعادة استخدام Nonce على نحو مخالف لمتطلبات الخوارزمية.</li><li>غياب التحقق من سلامة البيانات.</li><li>إعدادات أو تنفيذ بروتوكول غير صحيح.</li></ul>
+ <h3>5. Side-Channel Attacks</h3><p>تدرس المعلومات الجانبية الناتجة عن التنفيذ، مثل زمن المعالجة أو استهلاك الطاقة أو أنماط الوصول إلى الذاكرة. يدرس هذا المجال في سياقات بحثية ومختبرات مصرح بها.</p>
+</section>
+
+<section class="section" id="u17" data-search="الوحدة السابعة عشرة MITM Replay Attack Password Attacks Key Leakage">
+ <div class="kicker">LEVEL 06 · THREATS & DEFENSE</div><h2>الوحدة السابعة عشرة: التهديدات والأخطاء الأمنية</h2>
+ <h3>1. Man-in-the-Middle</h3><p>هجوم يحاول فيه طرف غير مصرح له التوسط بين طرفين، وقد ينتحل هوية أحدهما أو يغير البيانات. الوقاية تشمل التحقق من شهادات TLS وهوية الأطراف وعدم تجاهل التحذيرات.</p>
+ <h3>2. Replay Attack</h3><p>إعادة استخدام رسالة أو طلب سابق في سياق غير مصرح به. تستخدم البروتوكولات وسائل مثل Nonces والطوابع الزمنية وأرقام التسلسل ومعرفات الجلسات لمنع ذلك.</p>
+ <h3>3. تخمين كلمات المرور</h3><p>تقل المخاطر باستخدام كلمات مرور طويلة وفريدة، وتخزين آمن عبر Argon2id أو bcrypt أو scrypt أو PBKDF2، وحدود للمحاولات ومصادقة متعددة العوامل.</p>
+ <h3>4. تسريب المفاتيح</h3><p>قد يحدث عند وضع المفاتيح في مستودع عام، أو إرسالها دون حماية، أو حفظها بجوار الملفات المشفرة دون ضوابط، أو كتابتها في سجلات التطبيق.</p>
+ <h3>5. الدفاع متعدد الطبقات</h3><ol><li>تشفير البيانات.</li><li>المصادقة والتحقق من الهوية.</li><li>التحقق من سلامة البيانات.</li><li>إدارة المفاتيح.</li><li>تحديث البرامج.</li><li>النسخ الاحتياطي واختبار الاستعادة.</li><li>مراقبة الأنظمة والاستجابة للحوادث.</li></ol>
+</section>
+
+<section class="section" id="u18" data-search="الوحدة الثامنة عشرة المشروع النهائي Final Project تشفير الملفات التوقيع الاتصال">
+ <div class="kicker">LEVEL 06 · CAPSTONE</div><h2>الوحدة الثامنة عشرة: المشروع النهائي</h2>
+ <h3>المشروع الأول: نظام تشفير ملفات</h3><ul><li>إدخال ملف.</li><li>اشتقاق مفتاح من كلمة مرور باستخدام KDF موثوق.</li><li>تشفير باستخدام AEAD.</li><li>حفظ Nonce وSalt ومعلمات KDF والبيانات اللازمة.</li><li>فك التشفير والتحقق من سلامة البيانات.</li></ul>
+ <h3>المشروع الثاني: التحقق من سلامة الملفات</h3><ul><li>حساب SHA-256.</li><li>حفظ البصمة في مكان موثوق.</li><li>تغيير نسخة اختبارية من الملف.</li><li>إعادة الحساب ومقارنة النتيجتين.</li></ul>
+ <h3>المشروع الثالث: التوقيع الرقمي</h3><ul><li>إنشاء زوج مفاتيح.</li><li>توقيع ملف بالمفتاح الخاص.</li><li>التحقق بالمفتاح العام.</li><li>اختبار فشل التحقق بعد تعديل الملف.</li></ul>
+ <h3>المشروع الرابع: اتصال مشفر</h3><ul><li>فهم Client وServer.</li><li>دراسة جلسة TLS محلية أو مع خادم تملكه.</li><li>التحقق من شهادة الخادم.</li><li>فهم المصادقة وتبادل المفاتيح وحماية البيانات المنقولة.</li></ul>
+ <h3>معايير النجاح</h3><table><tr><th>المعيار</th><th>ما يجب إثباته</th></tr><tr><td>السرية</td><td>عدم قراءة المحتوى دون المفتاح.</td></tr><tr><td>السلامة</td><td>اكتشاف تغيير البيانات.</td></tr><tr><td>إدارة المفاتيح</td><td>حفظ المفاتيح واستعادتها بأمان.</td></tr><tr><td>الاستعادة</td><td>فك التشفير بصورة صحيحة.</td></tr><tr><td>التوقيع</td><td>التحقق من صحة التوقيع.</td></tr><tr><td>الاتصال</td><td>شرح آلية الاتصال الآمن.</td></tr></table>
+</section>
+
+<section class="section" id="advanced" data-search="موضوعات إضافية Post Quantum Homomorphic Zero Knowledge Onion Routing Tor">
+ <div class="kicker">BEYOND THE CORE · SPECIAL TOPICS</div><h2>موضوعات تخصصية إضافية</h2>
+ <details open><summary>1. التشفير ما بعد الكمي Post-Quantum Cryptography</summary><div class="inside"><p>تصميم خوارزميات تقاوم التهديدات التي قد تتيحها الحواسيب الكمية. من المعايير الحديثة: ML-KEM لتأسيس المفاتيح، وML-DSA وSLH-DSA للتوقيعات الرقمية.</p></div></details>
+ <details><summary>2. التشفير المتجانس Homomorphic Encryption</summary><div class="inside"><p>يسمح بإجراء عمليات حسابية على بيانات مشفرة، بحيث يمكن فك النتيجة لاحقاً دون كشف البيانات أثناء المعالجة. له تطبيقات بحثية في الحوسبة السحابية والخصوصية.</p></div></details>
+ <details><summary>3. إثبات المعرفة الصفرية Zero-Knowledge Proofs</summary><div class="inside"><p>يسمح لطرف بإثبات صحة معلومة أو امتلاك معرفة دون كشف المعلومة السرية نفسها.</p></div></details>
+ <details><summary>4. Onion Routing</summary><div class="inside"><p>تقنية تمرر الاتصال عبر عقد متعددة مع طبقات تشفير، ومن أشهر تطبيقاتها Tor. تقلل معرفة العقدة الواحدة بمسار الاتصال الكامل، لكنها لا تضمن إخفاء الهوية بصورة مطلقة.</p></div></details>
+ <details><summary>5. إدارة الهويات والمفاتيح</summary><div class="inside"><p>دراسة ربط المفاتيح بالهويات، والتحقق منها، وإدارة الثقة والإلغاء عند فقدان المفتاح أو الاشتباه بتسريبه.</p></div></details>
+</section>
+
+<section class="section" id="glossary" data-search="قاموس مصطلحات Cryptography Plaintext Ciphertext Nonce Salt HMAC">
+ <div class="kicker">REFERENCE / TERMINOLOGY</div><h2>قاموس المصطلحات التشفيرية</h2>
+ <table><tr><th>المصطلح</th><th>المعنى</th></tr>
+ <tr><td>Cryptography</td><td>علم التشفير</td></tr><tr><td>Cryptanalysis</td><td>تحليل الشفرات</td></tr><tr><td>Cipher</td><td>خوارزمية تشفير</td></tr><tr><td>Plaintext</td><td>النص الأصلي</td></tr><tr><td>Ciphertext</td><td>النص المشفر</td></tr><tr><td>Encryption</td><td>التشفير</td></tr><tr><td>Decryption</td><td>فك التشفير</td></tr><tr><td>Secret Key</td><td>مفتاح سري</td></tr><tr><td>Public Key</td><td>مفتاح عام</td></tr><tr><td>Private Key</td><td>مفتاح خاص</td></tr><tr><td>Hash</td><td>بصمة رقمية</td></tr><tr><td>Salt</td><td>قيمة عشوائية تدخل في اشتقاق المفتاح أو معالجة كلمات المرور</td></tr><tr><td>Nonce</td><td>قيمة تستخدم وفق متطلبات الخوارزمية، وغالباً يجب ألا تتكرر مع المفتاح نفسه</td></tr><tr><td>IV</td><td>متجه تهيئة</td></tr><tr><td>HMAC</td><td>رمز تحقق من سلامة الرسالة بمفتاح</td></tr><tr><td>Digital Signature</td><td>توقيع رقمي</td></tr><tr><td>Certificate</td><td>شهادة رقمية</td></tr><tr><td>PKI</td><td>بنية المفاتيح العامة</td></tr><tr><td>TLS</td><td>بروتوكول حماية الاتصالات</td></tr><tr><td>E2EE</td><td>تشفير من طرف إلى طرف</td></tr><tr><td>KDF</td><td>دالة اشتقاق المفاتيح</td></tr><tr><td>Session Key</td><td>مفتاح جلسة</td></tr><tr><td>Authentication</td><td>المصادقة والتحقق من الهوية</td></tr><tr><td>Integrity</td><td>سلامة البيانات</td></tr><tr><td>Confidentiality</td><td>السرية</td></tr></table>
+</section>
+
+<section class="section" id="references" data-search="المراجع العلمية NIST OpenSSL RFC Python Cryptography books">
+ <div class="kicker">SOURCE LIBRARY / REFERENCES</div><h2>المراجع العلمية والتقنية</h2>
+ <h3>كتب مقترحة</h3>
+ <ul>
+  <li><strong>Serious Cryptography</strong> — Jean-Philippe Aumasson: شرح عملي للتشفير الحديث ومبادئه.</li>
+  <li><strong>Cryptography and Network Security</strong> — William Stallings: مرجع أكاديمي يجمع التشفير وأمن الشبكات.</li>
+  <li><strong>Understanding Cryptography</strong> — Christof Paar وJan Pelzl: مدخل منظم للأساس الرياضي والخوارزميات.</li>
+ </ul>
+ <h3>مراجع تقنية رسمية</h3>
+ <ul>
+  <li><a href="https://csrc.nist.gov/" target="_blank" rel="noopener">NIST Cryptographic Standards</a> — معايير التشفير.</li>
+  <li><a href="https://www.openssl.org/docs/" target="_blank" rel="noopener">OpenSSL Documentation</a> — توثيق OpenSSL.</li>
+  <li><a href="https://www.rfc-editor.org/" target="_blank" rel="noopener">RFC Editor</a> — مواصفات البروتوكولات.</li>
+  <li><a href="https://cryptography.io/en/latest/" target="_blank" rel="noopener">Python Cryptography Documentation</a> — توثيق مكتبة Python.</li>
+ </ul>
+</section>
+
+<section class="section" id="study" data-search="خطة الدراسة التقدم الاختبارات القياس">
+ <div class="kicker">TRAINING DIRECTIVE</div><h2>نظام الدراسة وقياس التقدم</h2>
+ <p>لا تقِس التقدم بعدد الصفحات التي قرأتها فقط. قِسه بقدرتك على شرح الفكرة، تنفيذها، اكتشاف الأخطاء، وتفسير النتائج.</p>
+ <table><tr><th>المستوى</th><th>اختبار الإتقان</th></tr><tr><td>الأول</td><td>شرح أساسيات التشفير وحساب Modulo.</td></tr><tr><td>الثاني</td><td>التمييز بين AES وRSA وSHA-256.</td></tr><tr><td>الثالث</td><td>تشفير ملف واستعادته وإدارة المفتاح.</td></tr><tr><td>الرابع</td><td>شرح TLS وتبادل المفاتيح.</td></tr><tr><td>الخامس</td><td>إنشاء توقيع والتحقق منه وفهم الشهادات.</td></tr><tr><td>السادس</td><td>بناء مشروع واختباره وتوثيقه.</td></tr></table>
+ <h3>طريقة دراسة كل وحدة</h3><ol><li>قراءة المفاهيم الأساسية.</li><li>رسم الفكرة أو شرحها بكلماتك.</li><li>تنفيذ المثال في بيئة آمنة.</li><li>تحليل الناتج وفهم الأخطاء.</li><li>حل اختبار قصير.</li><li>إنجاز تمرين عملي قبل الانتقال.</li></ol>
+ <div class="notice"><strong>قاعدة المنهج:</strong> لا تستخدم خوارزمية قبل فهم وظيفتها، ولا تعتمد على تشفير من تصميمك لحماية بيانات حقيقية. استخدم مكتبات وبروتوكولات معيارية ومدققة.</div>
+</section>
+</main>
+</div>
+<footer class="footer">CRYPTOS ARCHIVE · EDUCATIONAL EDITION · ملف محلي مستقل يعمل دون اتصال بالإنترنت</footer>
+</div>
+<script>
+const search=document.getElementById('search');
+function filterSections(){
+ const q=search.value.trim().toLowerCase();
+ document.querySelectorAll('main .section').forEach(s=>{
+  s.style.display=(!q || (s.innerText+' '+(s.dataset.search||'')).toLowerCase().includes(q))?'':'none';
+ });
+}
+search.addEventListener('input',filterSections);
+const bar=document.getElementById('progressBar'),value=document.getElementById('progressValue');
+function updateProgress(){
+ const doc=document.documentElement;
+ const max=doc.scrollHeight-innerHeight;
+ const p=max>0?Math.min(100,Math.round(scrollY/max*100)):100;
+ bar.style.width=p+'%';value.textContent=p+'%';
+}
+addEventListener('scroll',updateProgress,{passive:true});addEventListener('resize',updateProgress);updateProgress();
+</script>
+</body>
+</html>
